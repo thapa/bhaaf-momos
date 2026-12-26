@@ -109,7 +109,7 @@ html.intro body{overflow:clip}
 .menu-pa{font-size:64px;color:var(--mustard);margin-top:28px}
 html.motion .menu[open]{animation:sheet .55s var(--ease)}
 html.motion .menu[open] nav a span{animation:rise .7s var(--ease) backwards}
-.menu nav a:nth-child(1) span{animation-delay:.1s!important}.menu nav a:nth-child(2) span{animation-delay:.16s!important}.menu nav a:nth-child(3) span{animation-delay:.22s!important}.menu nav a:nth-child(4) span{animation-delay:.28s!important}
+.menu nav a:nth-child(1) span{animation-delay:.1s!important}.menu nav a:nth-child(2) span{animation-delay:.16s!important}.menu nav a:nth-child(3) span{animation-delay:.22s!important}.menu nav a:nth-child(4) span{animation-delay:.28s!important}.menu nav a:nth-child(5) span{animation-delay:.34s!important}
 @keyframes sheet{from{transform:translateY(-100%)}}
 @keyframes rise{from{transform:translateY(105%)}}
 
@@ -138,7 +138,6 @@ html.motion .menu[open] nav a span{animation:rise .7s var(--ease) backwards}
 .hero-pa{display:grid}
 .hero-pa [lang=pa]{font-size:clamp(56px,calc(7*var(--u)),112px);line-height:1.2}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
-.hero-dark{position:absolute;inset:0;background:var(--soot);opacity:0;pointer-events:none}
 
 /* 2. Folds */
 .folds-stage{--d:calc(44*var(--u))}
@@ -177,17 +176,17 @@ html.motion .menu[open] nav a span{animation:rise .7s var(--ease) backwards}
 .cook-min b{font:800 34px/1 var(--display);color:var(--mustard);margin-right:4px;vertical-align:-3px}
 .told{min-width:5em}
 
-/* 4. Styles */
-.styles{position:relative;background:var(--ground);color:var(--ink);transition:background-color .2s,color .2s;padding:clamp(72px,12vh,130px) var(--pad) clamp(56px,9vh,96px);overflow:clip;--focus:var(--ink)}
+/* 4. Styles: heading, thali, choices and price share one screen, so the thali takes the height the rest leaves */
+.styles{position:relative;display:flex;flex-direction:column;min-height:100svh;background:var(--ground);color:var(--ink);transition:background-color .2s,color .2s;padding:calc(var(--nav-h) + 1.5vh) var(--pad) clamp(20px,3.5vh,40px);overflow:clip;--focus:var(--ink)}
 .styles .btn{--b-bg:var(--ink);--b-fg:var(--ground)}
 .styles[data-ground=steamed] .btn{--b-bg:var(--dough);--b-fg:var(--soot)}
-.styles .title{max-width:9.2em}
-.chooser{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(16px,3vh,36px);position:relative}
+.styles .title{font-size:clamp(36px,min(5.6vw,9vh),96px)}
+.chooser{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(10px,2vh,24px);position:relative}
 .thali-col{container-type:inline-size;min-width:0}
-.thali{--t:min(100cqw,calc(70*var(--u)));position:relative;height:calc(var(--t)*.76);cursor:grab;touch-action:pan-y;border-radius:24px}
+.thali{--t:min(100cqw,calc(70*var(--u)),max(340px,calc((100svh - 300px)/.76)));position:relative;height:calc(var(--t)*.76);cursor:grab;touch-action:pan-y;border-radius:24px}
 .thali:active{cursor:grabbing}
 .style-names{position:absolute;inset:0 0 auto;height:38%;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.8;overflow:clip}
-.sn{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:min(calc(18*var(--u)),calc(100cqw/(var(--n)*.62)));opacity:0;white-space:nowrap}
+.sn{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:min(calc(18*var(--u)),calc(var(--t)*.27),calc(100cqw/(var(--n)*.62)));opacity:0;white-space:nowrap}
 .sn.on{opacity:1}
 .thali-tilt{position:absolute;left:50%;bottom:calc(var(--t)*-.16);width:var(--t);height:var(--t);margin-left:calc(var(--t)/-2);transform:perspective(1400px) rotateX(62deg);filter:none}
 .thali-spin{width:100%;height:100%;will-change:transform}
@@ -211,7 +210,7 @@ html.motion .menu[open] nav a span{animation:rise .7s var(--ease) backwards}
 .seg input:checked+span{background:var(--ink);color:var(--ground);box-shadow:none}
 .seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
 .panel-buy{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:4px}
-.bank{position:absolute;left:-6vw;right:-6vw;top:0;height:150%;z-index:55;pointer-events:none;visibility:hidden}
+.bank{position:absolute;left:-6vw;right:-6vw;top:0;height:170%;z-index:55;pointer-events:none;visibility:hidden}
 .bank::before{content:'';position:absolute;inset:8% 0;background:linear-gradient(transparent,var(--dough) 12%,var(--dough) 88%,transparent)}
 .bank i{position:absolute;background-size:100% 100%}
 
@@ -247,7 +246,7 @@ input[type=range]:active::-webkit-slider-thumb{scale:.92}
 .counter-stage{--p:min(calc(31*var(--u)),46vh);display:flex;flex-direction:column;padding-top:calc(var(--nav-h) + 2vh)}
 .counter-stage::after{content:'';position:absolute;left:0;right:0;bottom:0;height:9vh;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0) 14%),#AEB5B9;z-index:-1}
 .counter-head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 var(--pad)}
-.counter .title{font-size:clamp(56px,calc(9.6*var(--u)),150px)}
+.counter .title{font-size:clamp(56px,calc(9*var(--u)),150px)}
 .rail-nav{display:flex;gap:10px;padding-bottom:10px}
 .rail-nav button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--soot);color:var(--dough);transition:scale .12s,opacity .2s}
 .rail-nav button:hover{scale:1.06}.rail-nav button:active{scale:.95}
@@ -276,7 +275,8 @@ html.motion .combo.on .combo-info{transform:translateY(calc(var(--p)*.06))}
 .chip{position:absolute;left:var(--pad);bottom:clamp(24px,5vh,52px);min-height:48px;padding:2px 22px 0;border-radius:99px;background:var(--soot);color:var(--dough);font-weight:700;transition:scale .12s}
 .chip:active{scale:.97}
 .find{padding:clamp(88px,13vh,140px) var(--pad) clamp(40px,8vh,80px) clamp(28px,4vw,64px);display:grid;align-content:center;justify-items:start;gap:30px}
-.find-title{font-size:clamp(52px,calc(6.4*var(--u)),108px)}
+/* Sized so the longest word fits its column whole */
+.find-title{font-size:clamp(48px,calc(5.8*var(--u)),104px)}
 .find-facts{display:grid;gap:8px;font-size:21px;font-weight:500}
 .find-facts div,.find-list li{display:flex;gap:14px;align-items:flex-start}
 .find svg{flex:none;color:var(--mustard);margin-top:3px}
@@ -351,6 +351,7 @@ html.motion .grain{animation:grain .9s steps(1) infinite}
 @media (max-width:1099px){
   .nav-links{gap:22px}
   .chooser{grid-template-columns:minmax(0,1fr) 300px}
+  .style-tabs button{padding:3px 14px 0}
   .hero-left p:not(.h3){font-size:17px}
 }
 /* Phone and small tablet */
@@ -390,18 +391,27 @@ html.motion .grain{animation:grain .9s steps(1) infinite}
   .cook-foot{gap:14px;right:var(--pad)}
   .told{font-size:24px}
 
-  .styles .title{font-size:clamp(50px,14.4vw,110px)}
-  .chooser{grid-template-columns:minmax(0,1fr);gap:26px}
+  .styles{padding:calc(var(--nav-h) + 8px) var(--pad) 14px}
+  .styles .title{font-size:clamp(32px,10.4vw,76px)}
+  .chooser{grid-template-columns:minmax(0,1fr);gap:12px;align-content:space-between}
   .thali-col{margin:0 calc(var(--pad)*-1)}
-  .thali{--t:120cqw;height:calc(var(--t)*.76);overflow:clip}
-  .sn{font-size:min(34cqw,calc(94cqw/(var(--n)*.62)))}
+  .thali{--t:clamp(min(72cqw,70svh),calc((100svh - 582px)/.76),120cqw)}
+  .sn{font-size:min(calc(var(--t)*.27),calc(94cqw/(var(--n)*.62)))}
   .style-names{height:30%}
-  .style-tabs{padding:0 var(--pad);gap:7px}
-  .style-tabs button{padding:3px 15px 0}
+  .style-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:0 var(--pad);gap:5px;margin-top:10px}
+  .style-tabs button{padding:3px 0 0;font-size:clamp(13px,3.7vw,18px)}
+  /* The big word and the pressed tab already show the name. This copy is for screen readers */
+  .panel [data-style-name]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .panel-line{margin-top:0;text-align:center}
+  .panel legend{margin-bottom:5px}
+  /* On screens too short for everything, the price and button stay in reach */
+  .seg input{scroll-margin-bottom:96px}
+  .panel-buy{position:sticky;bottom:0;z-index:3;margin:0 calc(var(--pad)*-1);padding:6px var(--pad) max(8px,env(safe-area-inset-bottom));background:var(--ground);transition:background-color .2s}
 
   .heat-wide{display:none}.heat-tall{display:block}
   .heat-row{grid-template-columns:1fr;gap:20px}
-  .heat-bowl{width:40vw;position:absolute;right:-6vw;top:calc(clamp(72px,12vh,130px) + (100vw - 2*var(--pad))*.5)}
+  /* Beside the two short words, clear of the long one */
+  .heat-bowl{width:37vw;position:absolute;right:-4vw;top:clamp(72px,12vh,130px)}
   .drip{top:-16%}
 
   .counter-stage{--p:min(66vw,40svh);padding:72px 0 40px}
@@ -429,6 +439,15 @@ html.motion .grain{animation:grain .9s steps(1) infinite}
   .cook-stage{--w:min(66vw,30svh)}
   .cook-title{font-size:clamp(32px,5.6svh,60px)}
   .co-list{font-size:15px;gap:1px}
+}
+
+@media (min-width:600px) and (max-width:899px){
+  .styles .title{font-size:6.8vw}
+}
+@media (max-width:899px),(max-height:760px){
+  .panel{gap:12px}
+  .seg span{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:2px 6px;min-height:52px}
+  .seg small{flex-basis:100%;text-align:center}
 }
 
 /* Complete, unpinned form: reduced motion and no JavaScript */

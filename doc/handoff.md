@@ -1,12 +1,12 @@
 # Handoff
 
-Updated 2026-12-26. The photos are in and the final test run has passed.
+Updated 2026-12-27. The three changes from the review are on the branch `menu-first`, tested and not merged.
 
 ## State
 
 - All sections, motion and interactions are built.
 - All 22 image slots show photos. See [slots.md](slots.md) to replace one.
-- Nothing is published or committed. The workspace is not a git repository.
+- This folder is a git repository. `main` holds the version before the review. `menu-first` has not been pushed or merged. The site is not published.
 
 ## Run it
 
@@ -14,21 +14,25 @@ From `clients/bhaaf-momos`: `npm install`, then `npm run dev` (http://localhost:
 
 ## Checks completed
 
-All on the production build with photos in place, in desktop Chrome.
+All on the production build with photos in place, in desktop Chrome. Repeated on `menu-first`, except photo fit, the last two rows and the two tables below.
 
 | Check | Result |
 | --- | --- |
 | Photo fit | All but one edge measured within about 2% of the drawing, and transparency is real. Three styles sit slightly lower than drawn |
-| Interaction script, 43 checks | All passed |
+| Interaction script, 43 checks | All passed, after one fix: the steam no longer covered the top 42px when the colour changed |
+| "Start your plate" at 8 sizes, 360x640 to 1920x1080 | Heading, plate, tabs, price and "Add to plate" all on screen. On the two shortest phones the Size choice needs a small scroll |
+| Dark screens after the hero, at 1024, 1440 and 1920 | None. The first test run missed this fault: about half a screen was plain black |
 | Visual walk at 1440x900, 1024x768, 768x1024, 390x844 and 375x667 | Looked at. Clear, no console errors or failed requests |
 | Reduced motion at 1440x900 and 390x844 | Looked at. Clear |
 | Tab key, forwards, backwards and in reduced motion | Every stop reached, visible and outlined. After very fast tabbing, a control takes up to 0.7s to slide into view |
 | Magnetic buttons | All four follow the pointer and return |
-| JavaScript off | Text and photos all show. Ordering needs JavaScript |
+| JavaScript off | Text and photos all show. Ordering needs JavaScript. On `menu-first`, looked at in hero, menu, chutney, combos and find us |
 | A photo that fails to load | The drawn placeholder shows |
 | Text contrast, calculated earlier | All text pairs pass WCAG AA |
 
 ### Frame rate
+
+Measured on 2026-12-26, before `menu-first`.
 
 | Scene | Desktop | Phone size, processor slowed 4x |
 | --- | --- | --- |
@@ -40,6 +44,8 @@ All on the production build with photos in place, in desktop Chrome.
 At half processor speed, folds and steamer ran at about 60 fps. These are simulations, not a real phone.
 
 ### Page weight
+
+Measured on 2026-12-26, before `menu-first`.
 
 | | First view | Whole page |
 | --- | --- | --- |
@@ -64,6 +70,16 @@ Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=htt
 - Real phones, Safari and Firefox.
 - Screen readers.
 
+## Review findings still open
+
+- The shop photo stays fogged for mouse users until they wipe it or press the button.
+- The first screen says "momos" only in small text, and does not show the opening hours.
+- Combos start about 11 screens down on desktop and 8 on phones. The Combos link goes straight there.
+- Some tablet and phone sections are shorter than the screen, so the next one shows underneath.
+- The logo, "Find us" and footer links are under 44px tall on phones.
+- Shared links have no preview picture.
+- The `combo-solo` plate has hard wedges of light, and `finale-tray` is stretched 1.6 times at 820px.
+
 ## Could be sharper
 
 `finale-tray` and `shop-window` are 1672 pixels wide. They may look slightly soft on large or high-resolution screens. Replacing them at 2048 or wider fixes that.
@@ -80,12 +96,12 @@ Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=htt
 | Scene | What moves | File in `src/scripts/sections/` |
 | --- | --- | --- |
 | Intro and hero | 18 strokes draw a momo; the lid lifts, then shuts as you scroll | `hero.js` |
-| Eighteen folds | Dough rolls, fills and folds, with a matching count | `folds.js` |
+| Folded 18 times | Dough rolls, fills and folds, with a matching count | `folds.js` |
 | Twelve minutes | Steamer comes apart, closes, and twelve ticks light; Peek | `steamer.js` |
-| Five ways | Thali turns; steam wipes to a new colour | `styles.js` |
-| How red | The title fills with chutney as the slider moves | `chutney.js` |
-| Slide one over | Plates roll along the counter | `counter.js` |
-| Fog outside | Wipe the fogged window | `window.js` |
+| Five momo styles | Thali turns; steam wipes to a new colour | `styles.js` |
+| Chutney heat | The title fills with chutney as the slider moves | `chutney.js` |
+| Combos | Plates roll along the counter | `counter.js` |
+| Find us | Wipe the fogged window | `window.js` |
 | Lift the lid, footer | Lid flies off a full tray; the wordmark rises | `finale.js` |
 
 Shared behaviour is in `src/scripts/lib/`: scrolling, steam, order state, and menu and drawer.

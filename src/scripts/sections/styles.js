@@ -67,7 +67,7 @@ export function initStyles() {
     wiping = true;
     gsap.timeline({ onComplete: () => { wiping = false; gsap.set(bank, { autoAlpha: 0 }); wipe(); } })
       .set(bank, { autoAlpha: 1 })
-      .fromTo(bank, { yPercent: 74 }, { yPercent: -15, duration: 0.4, ease: 'power2.inOut' })
+      .fromTo(bank, { yPercent: 74 }, { yPercent: -20, duration: 0.4, ease: 'power2.inOut' })
       .add(paint, 0.38)
       .to(bank, { yPercent: -112, duration: 0.5, ease: 'power2.inOut' }, 0.42);
   };

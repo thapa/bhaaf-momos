@@ -1,6 +1,6 @@
 # Decisions
 
-All dated 2026-12-26. Made while building, without separate approval, unless noted.
+Dated 2026-12-26 and made while building, without separate approval, unless noted.
 
 | Decision | Why |
 | --- | --- |
@@ -19,7 +19,24 @@ All dated 2026-12-26. Made while building, without separate approval, unless not
 | The thali's light is softened when it is converted | The photo copied hard-edged wedges from the drawing. The original is untouched |
 | Scenes far off screen drop their layers and steam | It roughly doubled the finale's frame rate on a slow phone |
 
+## After the review, 2026-12-27
+
+The user approved the first three. The rest are how they were carried out.
+
+| Decision | Why |
+| --- | --- |
+| The style picker comes straight after the hero | The menu started 9 screens down on desktop and 6.3 on phones |
+| "Start your plate" lands on the whole picker | It used to stop on a large heading, with the price and button off screen |
+| Plain headings, with Menu and Combos in the navigation | Seven headings did not say what their section was for |
+| The hero's fade to black is gone, and its pinned scroll is 50vh, not 80vh | The fade left about half a screen of plain black. The hero and the menu are the same red, so nothing needs hiding |
+| The thali is sized from the height left on screen | Heading, plate, tabs, price and button then fit together at most sizes |
+| On short phones the price and button stick to the bottom of the screen | Below about 844px tall, not everything fits |
+| "Twelve minutes. No peeking." stays | It is the one joke kept, because the Peek button answers it. "Lift the lid." is the tagline |
+| "From" prices in headings are worked out from the menu | They cannot fall out of step with `site.ts` |
+
 ## Differences from the build prompt
+
+- The section order and most headings changed after the review (above).
 
 - Hero steamer is 44 units wide and the lid lifts 19vh (13vh on phones), so the name stays readable.
 - Fold count is 27 units, so two digits fit on screen.

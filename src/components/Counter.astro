@@ -2,12 +2,12 @@
 import { ArrowLeft, ArrowRight } from '@lucide/astro';
 import Slot from './Slot.astro';
 import Btn from './Btn.astro';
-import { COMBOS, rupees } from '../data/site';
+import { COMBOS, rupees, cheapest } from '../data/site';
 ---
 <section class="scene counter" id="counter" style="--len:200vh;--len-m:0vh">
   <div class="stage counter-stage">
     <div class="counter-head">
-      <h2 class="title" data-split>Slide one over.</h2>
+      <h2 class="title" data-split>Combos from {cheapest(COMBOS.map((c) => c.price))}</h2>
       <div class="rail-nav motion-only"><button type="button" data-rail="-1" aria-label="Previous plate"><ArrowLeft size={24} aria-hidden="true" /></button><button type="button" data-rail="1" aria-label="Next plate"><ArrowRight size={24} aria-hidden="true" /></button></div>
     </div>
     <ul class="rail" data-rail-track data-cursor="Slide" tabindex="0" aria-label="Ready-made plates">

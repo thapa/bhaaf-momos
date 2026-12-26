@@ -3,7 +3,7 @@ import Slot from './Slot.astro';
 import Btn from './Btn.astro';
 import { SHOP, STYLES, rupees } from '../data/site';
 ---
-<section class="scene hero" id="top" style="--len:80vh;--len-m:0vh">
+<section class="scene hero" id="top" style="--len:50vh;--len-m:0vh">
   <div class="stage hero-stage">
     <h1 class="sr-only">Bhaaf, momos in Westvilla, Dinanagar</h1>
     <div class="hero-word" aria-hidden="true">{[...SHOP.wordmark].map((c) => <span class="hw"><span>{c}</span></span>)}</div>
@@ -25,6 +25,5 @@ import { SHOP, STYLES, rupees } from '../data/site';
       </div>
       <p class="label">Full plate from {rupees(STYLES[0].full)} (demo)</p>
     </div>
-    <div class="hero-dark" aria-hidden="true"></div>
   </div>
 </section>

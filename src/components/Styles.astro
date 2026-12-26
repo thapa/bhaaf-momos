@@ -2,10 +2,10 @@
 import Slot from './Slot.astro';
 import Btn from './Btn.astro';
 import VegMark from './VegMark.astro';
-import { STYLES, FILLINGS, SIZES, rupees } from '../data/site';
+import { STYLES, FILLINGS, SIZES, rupees, cheapest } from '../data/site';
 ---
 <section class="styles" id="styles" style={`--ground:${STYLES[0].ground};--ink:${STYLES[0].text}`} data-ground={STYLES[0].id}>
-  <h2 class="title" data-split>Five ways to burn your tongue.</h2>
+  <h2 class="title" data-split>Five momo styles, from {cheapest(STYLES.map((s) => s.half))}</h2>
   <div class="chooser">
     <div class="thali-col">
       <div class="thali" data-thali data-cursor="Spin" tabindex="0" role="group" aria-label="Thali with five momo styles. Use the left and right arrow keys to spin it.">

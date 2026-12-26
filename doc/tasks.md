@@ -9,5 +9,9 @@
 | Generate the 22 images into `raw-images/` | User | Done | |
 | Convert, check fit and place in `public/img/` and `src/data/slots.ts` | Claude | Done | |
 | Final test run | Claude | Done | |
+| Review with the design-taste-frontend skill | Claude | Done | |
+| Menu after the hero, button landing, plain headings (branch `menu-first`) | Claude | Done and tested | |
+| Decide whether to merge `menu-first` into `main` | User | Waiting | |
+| Remaining review findings, listed in `handoff.md` | Pending | Not started | The user's choice |
 | Try it on a real phone, and in Safari and Firefox | Pending | Not started | |
 | Confirm the Punjabi spelling | Pending | Not started | A Punjabi reader |

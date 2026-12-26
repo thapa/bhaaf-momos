@@ -1,5 +1,4 @@
 import { gsap, $, $$, clamp, finePointer, responsive, vh } from '../lib/util.js';
-import { scrollToY } from '../lib/scroll.js';
 
 // Resolves when the hero may start building. Skipped (instantly) for reduced
 // motion, deep links and back/forward, which never get the "intro" class.
@@ -68,18 +67,10 @@ export function initHero(intro, steams) {
         ? { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.3 }
         : { trigger: root, start: 'top top', end: 'bottom 35%', scrub: 0.3 },
     });
-    tl.to(s, { scroll: 1, duration: 62, ease: 'power1.inOut', onUpdate: pose }, 0)
+    tl.to(s, { scroll: 1, duration: 80, ease: 'power1.inOut', onUpdate: pose }, 0)
       .to('.hero-word', { y: () => vh(wide ? 12 : 5), scale: 0.94, duration: 100 }, 0);
-    if (wide) {
-      tl.to('.hero-left > *, .hero-right > *', { opacity: 0, y: -24, duration: 28, stagger: 2 }, 22)
-        .to('.hero-dark', { opacity: 1, duration: 38 }, 62);
-    }
 
     const off = [];
-    // The copy fades as the lid shuts, so tabbing back to it returns to the top.
-    const onFocus = (e) => { if (e.target.matches(':focus-visible') && scrollY > 0) scrollToY(0, { immediate: true }); };
-    root.addEventListener('focusin', onFocus);
-    off.push(() => root.removeEventListener('focusin', onFocus));
     if (wide && finePointer()) {
       const x = gsap.quickTo('.hero-word', 'x', { duration: 1, ease: 'power3' });
       const tilt = { rx: gsap.quickTo(s, 'rx', { duration: 0.7, ease: 'power3', onUpdate: pose }), ry: gsap.quickTo(s, 'ry', { duration: 0.7, ease: 'power3', onUpdate: pose }) };

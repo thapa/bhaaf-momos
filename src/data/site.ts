@@ -13,6 +13,9 @@ export const SHOP = {
   mapUrl: '',
 };
 
+// Used by the top bar, the phone menu and the footer.
+export const LINKS = [['Menu', '#styles'], ['Combos', '#counter'], ['Chutney', '#chutney'], ['Folds', '#folds'], ['Find us', '#find-us']];
+
 export const STYLES = [
   { id: 'steamed', name: 'Steamed', line: 'The original. Nothing to hide behind.', half: 60, full: 110, ground: '#C4161C', text: '#FFF7EC' },
   { id: 'fried', name: 'Fried', line: 'Same momo, louder.', half: 70, full: 130, ground: '#F2B705', text: '#170E0D' },
@@ -57,3 +60,4 @@ export const CALLOUTS = [
 export const PICKUPS = ["As soon as it's ready", 'In 30 minutes', 'In an hour'];
 
 export const rupees = (n: number) => `₹${n}`;
+export const cheapest = (prices: number[]) => rupees(Math.min(...prices));
