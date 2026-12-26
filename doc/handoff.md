@@ -1,6 +1,6 @@
 # Handoff
 
-Updated 2026-12-27. The branch `menu-first` holds the review changes, the picker's move to after the steaming scene, and the removal of busy elements. It is tested and not merged. [decisions.md](decisions.md) lists what was removed and why.
+Updated 2026-12-27. The branch `menu-first` holds the review changes, the picker's move to after the steaming scene, the removal of busy elements, and the return of the window you wipe with the mouse. It is tested and not merged. [decisions.md](decisions.md) lists what was removed and why.
 
 ## State
 
@@ -18,7 +18,8 @@ On the production build of the current version, in desktop Chrome:
 
 | Check | Result |
 | --- | --- |
-| Interaction script, 41 checks | All passed. Checks for removed features were taken out or replaced |
+| Interaction script, 47 checks | All passed. Checks for removed features were taken out or replaced |
+| Wiping the "Find us" window | Tested with mouse, keyboard, a tap, a resize, a late font and reduced motion. 61 frames per second at 1440x900 |
 | "Start your plate" at 8 sizes, 360x640 to 1920x1080 | Heading, plate, tabs, price and "Add to plate" all on screen |
 | 8 widths from 320 to 1920, and two in reduced motion | No sideways scroll, no button or link on two lines, no cut-off text, no phone control under 44px |
 | Text contrast, 183 pieces of text on every colour | All pass. The lowest is 5.2 to 1, and 4.5 is needed |
@@ -82,6 +83,7 @@ Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=htt
 
 ## Review findings still open
 
+- With a mouse, the shop photo is mostly fogged until it is wiped. This is the user's choice.
 - The first screen says "momos" only in small text, and does not show the opening hours.
 - The menu starts 6.7 screens down on desktop and 5.2 on tablets and phones. "Start your plate" and the Menu link go straight there, in about 1.2 seconds on desktop.
 - Combos start about 9 screens down on desktop and 7 on phones. The Combos link goes straight there.
@@ -111,7 +113,7 @@ Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=htt
 | Five momo styles | Thali turns; steam wipes to a new colour | `styles.js` |
 | Chutney heat | The title fills with chutney as the slider moves | `chutney.js` |
 | Combos | Plates roll along the counter | `counter.js` |
-| Find us | Fog on the shop photo lifts as you scroll to it | `window.js` |
+| Find us | The mouse wipes the fogged window, which already has ਭਾਫ਼ wiped into it. On phones the fog lifts as you scroll | `window.js` |
 | Lift the lid, footer | Lid flies off a full tray; the wordmark rises | `finale.js` |
 
 Shared behaviour is in `src/scripts/lib/`: scrolling, steam, order state, and menu and drawer.

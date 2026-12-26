@@ -10,6 +10,7 @@
 - Review the page, then make the three changes the review proposed, on a branch (2026-12-27).
 - Do not put the buy box straight after the hero. Find it a better place (2026-12-27).
 - Remove the elements that make the design busy and cluttered, and run the AI slop test (2026-12-27).
+- Bring back the mouse effect on the "Find us" photo, with part of the fog already wiped, as before (2026-12-27).
 
 ## Assumed
 

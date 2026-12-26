@@ -252,7 +252,8 @@ html.motion .combo.on .combo-info{transform:translateY(calc(var(--p)*.06))}
 .window{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,38vw);min-height:100svh;background:var(--soot)}
 .glass{position:relative;overflow:clip;min-height:60svh}
 .glass .slot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:32% 50%}
-.fog{position:absolute;inset:0;background:var(--fog);will-change:opacity}
+.fog{position:absolute;inset:0;width:100%;height:100%;background:var(--fog);will-change:opacity}
+.fog.wipe{background:none}
 .find{padding:clamp(88px,13vh,140px) var(--pad) clamp(40px,8vh,80px) clamp(28px,4vw,64px);display:grid;align-content:center;justify-items:start;gap:32px}
 /* Sized so the longest word fits its column whole */
 .find-title{font-size:clamp(48px,calc(5.8*var(--u)),104px)}

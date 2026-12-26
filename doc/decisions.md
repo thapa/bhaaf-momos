@@ -47,10 +47,13 @@ The user asked for the busy elements to go. The rule: keep whatever shows the fo
 | In the picker: the style name shown twice, the Filling and Size labels, and steam over the thali | The big word and the choices already say it. Screen readers still get the labels |
 | In chutney: the repeated heat name, drip, ripple and shake | The title filling with chutney is the idea |
 | In combos: the grey strip under the plates | It did nothing |
-| In Find us: fog to wipe, a word in the fog, drips, "Clear the glass", six icons and two of four facts | Mouse users could not see the shop photo until they worked for it. The fog now lifts by itself |
+| In Find us: "Clear the glass", six icons and two of four facts | Too much around one photo. The fog to wipe went too, and came back (below) |
 
 | Also decided | Why |
 | --- | --- |
+| With a mouse, the "Find us" glass is fogged, ਭਾਫ਼ is already wiped into it, and the pointer wipes the rest | **User's request**, after seeing the page without it. Wiping over half clears it. It fogs up again after you scroll away |
+| Reaching the button by keyboard, or tapping the glass, also clears it | This replaces the "Clear the glass" button |
+| On phones the fog still lifts by scrolling | There is no pointer to wipe with, and a finger has to scroll the page |
 | Steam textures are three small image files, not drawn by the page | Drawing them froze the first visit in a newly opened browser for over four seconds |
 | Slop-test rules 23, 24, 55 and 56 are broken on purpose | See the slop test in [handoff.md](handoff.md) |
 
@@ -62,4 +65,4 @@ The user asked for the busy elements to go. The rule: keep whatever shows the fo
 - Fold count is 27 units, so two digits fit on screen.
 - The twelve-minute count, its ticks and the Peek button were built, then removed (above).
 - Counter plates are 31 units. The finale lid is 66% of the shorter screen side.
-- The window you could wipe clear was built, then replaced by fog that lifts as you scroll (above).
+- The fog canvas runs at half resolution, to keep wiping cheap.
