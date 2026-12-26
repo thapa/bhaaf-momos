@@ -1,6 +1,6 @@
 # Handoff
 
-Updated 2026-12-27. The three changes from the review are on the branch `menu-first`, tested and not merged.
+Updated 2026-12-27. The changes from the review are on the branch `menu-first`, tested and not merged. The picker now follows the steaming scene, at the user's request. The branch name comes from the earlier version.
 
 ## State
 
@@ -14,7 +14,7 @@ From `clients/bhaaf-momos`: `npm install`, then `npm run dev` (http://localhost:
 
 ## Checks completed
 
-All on the production build with photos in place, in desktop Chrome. Repeated on `menu-first`, except photo fit, the last two rows and the two tables below.
+All on the production build with photos in place, in desktop Chrome. Repeated on `menu-first`, except photo fit, the last two rows and the two tables below. After the picker moved, everything was repeated again except the magnetic buttons and JavaScript off, and the visual walk covered hero to chutney only.
 
 | Check | Result |
 | --- | --- |
@@ -22,6 +22,7 @@ All on the production build with photos in place, in desktop Chrome. Repeated on
 | Interaction script, 43 checks | All passed, after one fix: the steam no longer covered the top 42px when the colour changed |
 | "Start your plate" at 8 sizes, 360x640 to 1920x1080 | Heading, plate, tabs, price and "Add to plate" all on screen. On the two shortest phones the Size choice needs a small scroll |
 | Dark screens after the hero, at 1024, 1440 and 1920 | None. The first test run missed this fault: about half a screen was plain black |
+| Nearly empty screens between hero and chutney, at 375, 390, 768, 1024, 1440 and 1920 wide | None. On phones and tablets the dough now shows with its heading, because the heading sat alone on black |
 | Visual walk at 1440x900, 1024x768, 768x1024, 390x844 and 375x667 | Looked at. Clear, no console errors or failed requests |
 | Reduced motion at 1440x900 and 390x844 | Looked at. Clear |
 | Tab key, forwards, backwards and in reduced motion | Every stop reached, visible and outlined. After very fast tabbing, a control takes up to 0.7s to slide into view |
@@ -74,7 +75,8 @@ Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=htt
 
 - The shop photo stays fogged for mouse users until they wipe it or press the button.
 - The first screen says "momos" only in small text, and does not show the opening hours.
-- Combos start about 11 screens down on desktop and 8 on phones. The Combos link goes straight there.
+- The menu starts 7 screens down on desktop and 5.4 on phones. "Start your plate" and the Menu link go straight there, in about 1.2 seconds on desktop.
+- Combos start about 9 screens down on desktop and 7 on phones. The Combos link goes straight there.
 - Some tablet and phone sections are shorter than the screen, so the next one shows underneath.
 - The logo, "Find us" and footer links are under 44px tall on phones.
 - Shared links have no preview picture.

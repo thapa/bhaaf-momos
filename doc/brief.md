@@ -8,6 +8,7 @@
 - Write the image prompts for Nano Banana 3 or ChatGPT 2.6.
 - All 22 images, added to `raw-images/` on 2026-12-26.
 - Review the page, then make the three changes the review proposed, on a branch (2026-12-27).
+- Do not put the buy box straight after the hero. Find it a better place (2026-12-27).
 
 ## Assumed
 
@@ -17,7 +18,7 @@ Everything below was invented and can be changed.
 - **Audience:** people nearby, mostly on phones, choosing something to eat.
 - **Main action:** build a plate and send it as an order message.
 - **Style:** bold and cinematic. Steam is the idea that runs through every scene.
-- **Scope:** one page: hero, styles (the menu), folds, steamer, chutney, combos, find us, finale, footer, order drawer.
+- **Scope:** one page: hero, folds, steamer, styles (the menu), chutney, combos, find us, finale, footer, order drawer.
 - **Menu, prices, hours, packing claims:** demo values in `src/data/site.ts`.
 
 ## Constraints

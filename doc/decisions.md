@@ -21,14 +21,15 @@ Dated 2026-12-26 and made while building, without separate approval, unless note
 
 ## After the review, 2026-12-27
 
-The user approved the first three. The rest are how they were carried out.
+The user approved putting the menu higher, the button landing and the plain headings. After seeing it, the user rejected the picker straight after the hero, so the first row replaces that. The rest are how the changes were carried out.
 
 | Decision | Why |
 | --- | --- |
-| The style picker comes straight after the hero | The menu started 9 screens down on desktop and 6.3 on phones |
+| The style picker follows the steaming scene, not the hero | The user did not want to sell straight after the hero. Here the twelve minutes are up and the momos are ready, then you choose the style, the heat and a combo |
+| Folding pins for 200vh, not 300vh (130vh on phones), and steaming for 150vh, not 220vh (110vh on phones) | The picker is back in its first place, which was 9 screens down on desktop and 6.3 on phones. It is now 7 and 5.4 |
 | "Start your plate" lands on the whole picker | It used to stop on a large heading, with the price and button off screen |
 | Plain headings, with Menu and Combos in the navigation | Seven headings did not say what their section was for |
-| The hero's fade to black is gone, and its pinned scroll is 50vh, not 80vh | The fade left about half a screen of plain black. The hero and the menu are the same red, so nothing needs hiding |
+| The hero's fade to black is gone, and its pinned scroll is 50vh, not 80vh | The fade left about half a screen of plain black. The folding scene now slides up over the red |
 | The thali is sized from the height left on screen | Heading, plate, tabs, price and button then fit together at most sizes |
 | On short phones the price and button stick to the bottom of the screen | Below about 844px tall, not everything fits |
 | "Twelve minutes. No peeking." stays | It is the one joke kept, because the Peek button answers it. "Lift the lid." is the tagline |
@@ -36,7 +37,7 @@ The user approved the first three. The rest are how they were carried out.
 
 ## Differences from the build prompt
 
-- The section order and most headings changed after the review (above).
+- Most headings and the length of three scenes changed after the review (above).
 
 - Hero steamer is 44 units wide and the lid lifts 19vh (13vh on phones), so the name stays readable.
 - Fold count is 27 units, so two digits fit on screen.

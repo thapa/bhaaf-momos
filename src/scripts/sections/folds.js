@@ -18,7 +18,8 @@ export function initFolds() {
     gsap.set(q('.flap'), { scaleY: 0, svgOrigin: '0 -88' }); // hinged just inside the rim, so no pleat starts outside the dough
     gsap.set(q('.d-sealed'), { opacity: 0 });
     gsap.set(q('.d-fill'), { opacity: 0 });
-    gsap.set(q('.d-disc'), { opacity: 0, scale: 0.8 });
+    // Desktop waits for the heading to leave. Phones have room for both, so the dough is there on arrival.
+    gsap.set(q('.d-disc'), { opacity: wide ? 0 : 1, scale: 0.8 });
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -30,7 +31,8 @@ export function initFolds() {
       tl.fromTo(steps[i], { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 3, ease: 'power2.out' }, at);
       if (until) tl.to(steps[i], { opacity: 0, x: -24, duration: 2 }, until);
     };
-    tl.to(q('.d-disc'), { opacity: 1, duration: 5 }, 9).to(q('.d-disc'), { scale: 1, duration: 15, ease: 'power2.out' }, 9);
+    if (wide) tl.to(q('.d-disc'), { opacity: 1, duration: 5 }, 9);
+    tl.to(q('.d-disc'), { scale: 1, duration: 15, ease: 'power2.out' }, 9);
     show(0, 14, 23);
     tl.fromTo(q('.d-fill'), { opacity: 0, y: () => -7 * unit(), scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 9, ease: 'power2.in' }, 25);
     show(1, 26, 35);
