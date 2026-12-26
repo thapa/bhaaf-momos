@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 
-const SOLID = ['finale-tray', 'shop-window'];
+const SOLID = ['finale-tray', 'shop-window', 'hero-wall', 'hero-wall-phone'];
+const WIDEST = { 'hero-wall': 1920, 'hero-wall-phone': 1080 };
 // Shown small on phones, so they also get an 800 pixel copy.
 const SMALL = /^(style-|combo-|chutney-bowl$|fold-sealed$)/;
 const webp = (img, quality) => img.webp({ quality, alphaQuality: 92, effort: 6, smartSubsample: true });
@@ -41,7 +42,7 @@ const missing = want.filter((n) => !all.includes(n));
 if (missing.length) { console.error('Not in raw-images: ' + missing.join(', ')); process.exit(1); }
 await Promise.all((want.length ? want : all).map(async (n) => {
   const raw = `raw-images/${n}.png`;
-  const full = n === 'thali' ? await thali() : n.startsWith('style-') ? sharp(raw).resize({ width: 1254 }) : sharp(raw);
+  const full = n === 'thali' ? await thali() : n.startsWith('style-') ? sharp(raw).resize({ width: 1254 }) : sharp(raw).resize({ width: WIDEST[n], withoutEnlargement: true });
   await webp(full, SOLID.includes(n) ? 80 : 82).toFile(`public/img/${n}.webp`);
   if (SMALL.test(n)) await webp(sharp(raw).resize({ width: 800 }), 80).toFile(`public/img/${n}-800.webp`);
 }));

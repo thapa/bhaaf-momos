@@ -9,7 +9,7 @@ export function initIntro(fonts) {
   const stage = $('[data-intro]');
   const t0 = performance.now();
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const heroImages = $$('.hero-steamer img').map((i) => i.decode().catch(() => {}));
+  const heroImages = $$('.hero-steamer img, .hero-wall img').map((i) => i.decode().catch(() => {}));
   gsap.timeline()
     .from('.intro-mark path', { drawSVG: '0% 0%', duration: 0.5, stagger: 0.04, ease: 'power2.out' })
     .to('.intro-mark .mark-twist', { rotation: 40, scale: 0.86, svgOrigin: '0 0', duration: 0.5, ease: 'move' }, 1.05);

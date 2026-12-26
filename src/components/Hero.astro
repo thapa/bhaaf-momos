@@ -2,9 +2,17 @@
 import Slot from './Slot.astro';
 import Btn from './Btn.astro';
 import { SHOP, STYLES, rupees } from '../data/site';
+import { SLOTS } from '../data/slots';
+const wall = SLOTS['hero-wall'], wallPhone = SLOTS['hero-wall-phone'];
 ---
-<section class="scene hero" id="top" style="--len:50vh;--len-m:0vh">
+<section class:list={['scene hero', wall && 'has-wall']} id="top" style="--len:50vh;--len-m:0vh">
   <div class="stage hero-stage">
+    {wall && (
+      <picture class="hero-wall">
+        {wallPhone && <source media="(max-width:899px) and (orientation:portrait)" srcset={wallPhone} />}
+        <img src={wall} width="1920" height="1080" alt="" fetchpriority="high" decoding="async" draggable="false" onerror="this.closest('section').classList.remove('has-wall');this.parentNode.remove()" />
+      </picture>
+    )}
     <h1 class="sr-only">Bhaaf, momos in Westvilla, Dinanagar</h1>
     <div class="hero-word" aria-hidden="true">{[...SHOP.wordmark].map((c) => <span class="hw"><span>{c}</span></span>)}</div>
     <div class="steamer hero-steamer">

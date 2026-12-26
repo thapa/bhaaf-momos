@@ -57,6 +57,18 @@ The user asked for the busy elements to go. The rule: keep whatever shows the fo
 | Steam textures are three small image files, not drawn by the page | Drawing them froze the first visit in a newly opened browser for over four seconds |
 | Slop-test rules 23, 24, 55 and 56 are broken on purpose | See the slop test in [handoff.md](handoff.md) |
 
+## On trial: a photo behind the hero, 2026-12-27
+
+On the branch `hero-photo`, not merged. The user has not chosen yet.
+
+| Choice | Why |
+| --- | --- |
+| A red tiled wall with a dark counter, not a street or a full shop scene | Keeps the brand red, keeps the cream text readable, and gives the steamer something to stand on. A busy scene would fight the big name |
+| Two pictures, wide and tall | The steamer sits higher on phones, so the counter has to as well |
+| The background does not move | The lid and steam already do. The hero had just been made calmer |
+| Stand-ins made from our own shop photo | The user makes the real images. Prompts 23 and 24 are ready |
+| The logo prompt asks for a side-on momo with a curl of steam | The header and the browser tab use two different symbols, and the 18-line burst reads as a sun. The new one shows a momo and the meaning of the name |
+
 ## Differences from the build prompt
 
 - Most headings and the length of three scenes changed after the review (above).

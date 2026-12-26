@@ -1,6 +1,6 @@
 # Image prompts
 
-22 prompts for the Bhaaf site, written for **Nano Banana 3** and **ChatGPT (GPT Image 2.6)**. The same prompt works in both. All 22 images were made by the user on 2026-12-26 and are on the site.
+26 prompts for the Bhaaf site, written for **Nano Banana 3** and **ChatGPT (GPT Image 2.6)**. The same prompt works in both. Images 1 to 22 were made by the user on 2026-12-26 and are on the site. Added on 2026-12-27 and not made yet: the [hero background](#group-6-the-hero-background) and the [logo](#group-7-the-logo).
 
 ## How to use this
 
@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | Shape | Pick the ratio given with each prompt | Already in the prompt |
 | Size | 2K | The largest it offers |
-| Background | Transparent for cut-outs, opaque for `shop-window` and `finale-tray` | Already in the prompt |
+| Background | Transparent for cut-outs, opaque for `shop-window`, `finale-tray`, `hero-wall`, `hero-wall-phone` and the logo | Already in the prompt |
 | Model | `gemini-nano-banana-3` | In the API, `gpt-image-2.6-sunburst`, the one OpenAI suggests for precise edits |
 
 **Pick one tool and stay with it** for the whole set, or at least for each group. Two tools will give two kinds of metal and dough.
@@ -382,6 +382,95 @@ Fully transparent background, clean edges. No dough, no bowl, no spoon, no cast 
 
 ---
 
+## Group 6: the hero background
+
+A trial on the branch `hero-photo`. The site already shows a stand-in, made from the wall and counter in our own `shop-window` photo. These two prompts replace it with a real picture.
+
+### 23. `hero-wall` (16:9)
+
+**Attach:** `image-refs/hero-wall.png`
+
+```text
+Turn Image 1, a rough mock-up, into a real photograph of the same place: the empty counter of a small street momo shop in Punjab, with a tiled wall behind it, seen straight on from just above counter height.
+
+Keep exactly, in a 16:9 landscape frame: the back edge of the counter is one level line 68% of the way down, with a thin steel trim. Above it is only wall. Below it is only counter top, reaching the bottom edge.
+
+Wall: large square glazed tiles in deep red, #C4161C, hand-laid, with thin dark joints, slight colour changes from tile to tile and a few small chips. Slightly out of focus.
+Counter: dark, almost black-brown painted wood with fine scratches, dry and clean. Sharper towards the camera.
+
+Light: one soft light from the upper left. The wall is brightest left of centre and falls to dark red at the right side and in the corners. No part of the wall is brighter than #D01A20. No glare, no white reflections, no visible lamp.
+
+Large cream letters and a steamer will be added later, so leave the wall and the counter completely empty. No people, no food, no pots, no shelves, no steam, no text, no logo, no watermark.
+```
+
+### 24. `hero-wall-phone` (9:16)
+
+**Attach:** `image-refs/hero-wall-phone.png`, then your approved `hero-wall.png`
+
+```text
+Make a tall version of the photograph in Image 2, for a phone screen. It is the same wall, the same counter, the same light and the same camera height. Image 1 is a rough mock-up that shows only the layout.
+
+Keep exactly, in a 9:16 portrait frame: the back edge of the counter is one level line 54% of the way down, with a thin steel trim. Above it is only wall, about four tiles across. Below it is only dark counter top, reaching the bottom edge.
+
+Match the tile colour, joints, wear, focus and shadows of Image 2. No part of the wall is brighter than #D01A20. The counter stays almost black-brown all the way down, because small cream text sits on it.
+
+Leave everything empty. No people, no food, no pots, no steam, no text, no logo, no watermark.
+```
+
+---
+
+## Group 7: the logo
+
+The site uses two different symbols today: a burst of 18 lines in the header and a side-on momo in the browser tab. One logo should replace both.
+
+Do not ask for the Punjabi name ਭਾਫ਼ in the picture. Image tools often misspell Gurmukhi. The site sets it in a real font.
+
+### 25. `logo` (3:2)
+
+**Attach:** `raw-images/style-steamed.png`
+
+```text
+Design a flat logo for BHAAF, a street momo shop in Punjab, India. Bhaaf means steam. The logo is a symbol on the left and the name on the right.
+
+Symbol: one plump momo seen from the side, based on the front momo in Image 1. Draw it as a single solid shape with a wide, soft, flat-bottomed body. Four thick curved cuts mark the pleats. They sweep up from the body and gather into the twisted knot on top. The knot does not end: it keeps turning and leaves the top as one short, thick curl of steam. Momo and steam are one continuous shape.
+
+It must still be clear at 24 pixels wide, so use few parts, thick shapes and wide gaps. No thin lines.
+
+Name: BHAAF, in capitals, spelled B, H, A, A, F. Very heavy rounded sans-serif letters with soft corners and tight, even spacing, like a hand-painted Indian shop sign made neat. The letters are as tall as the body of the momo and sit on the same baseline. The steam rises above them.
+
+Colour: one flat cream, #FFF7EC, on a plain flat red background, #C4161C. Nothing else.
+
+3:2 landscape frame, logo centred, filling about 70% of the width. Clean vector-style edges. No gradient, no shadow, no outline, no texture, no 3D, no circle or badge around it, no plate, no chopsticks, no face, no tagline, no other text, no mock-up, no watermark.
+```
+
+### 26. `logo-symbol` (1:1)
+
+The clean version, for tracing into an SVG. Make this once you have approved the logo.
+
+**Attach:** your approved `logo.png`
+
+```text
+Image 1 is an approved logo. Give me its symbol alone, the momo with its curl of steam, without the name.
+
+Copy the shape exactly: the same outline, the same cuts, the same curl. Change only the colours: solid black, #000000, on a plain white background, #FFFFFF.
+
+Square 1:1 frame, symbol centred, filling 80% of the height. Perfectly flat, with sharp, clean edges. No grey, no gradient, no shadow, no text, no watermark.
+```
+
+### Check the logo
+
+- Shrink it to the size of a browser tab icon. It should still be a momo, not a garlic bulb, an onion or a flame.
+- BHAAF has two As.
+- There are exactly two colours.
+
+If it looks like garlic or an onion, send this with the result attached:
+
+```text
+Make the body of the momo in Image 1 a third wider and lower, with a flatter bottom, and make the pleats curve to the right as they rise. Change nothing else.
+```
+
+---
+
 ## When they are done
 
 Put the files in `clients/bhaaf-momos/raw-images/`. Then follow [slots.md](slots.md) to put them on the site.
@@ -393,4 +482,4 @@ Try the first group on its own before making the rest. If the four steamer parts
 - [Gemini image generation guide](https://ai.google.dev/gemini-api/docs/image-generation): Nano Banana 3 transparency, ratios, sizes and reference images
 - [OpenAI image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting): GPT Image 2.6 transparency and editing advice
 
-The drawings in `image-refs/` come from `node .qa/refs.mjs`, which reads the last build.
+The drawings in `image-refs/` come from `node .qa/refs.mjs`, which reads the last build. The two hero mock-ups come from `.qa/plate.mjs` and `.qa/refs-logo.mjs`.

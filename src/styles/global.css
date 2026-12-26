@@ -127,6 +127,9 @@ html.motion .menu[open] nav a span{animation:rise .7s var(--ease) backwards}
 /* 1. Hero */
 .hero{background:var(--red)}
 .hero-stage{--w:min(calc(44*var(--u)),52vw)}
+.hero-wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* The steamer stands on the counter in the photo */
+.has-wall .hero-steamer::before{content:'';position:absolute;left:2%;right:2%;top:68%;height:30%;background:radial-gradient(closest-side,var(--soot) 35%,transparent)}
 .hero-word{position:absolute;left:0;right:0;top:calc(var(--nav-h) + 0px);display:flex;justify-content:center;font:800 calc(92vw/2.93)/.74 var(--display);letter-spacing:-.03em;white-space:nowrap}
 .hw{display:inline-block;overflow:clip;overflow-clip-margin:.02em;padding:.03em 0 0}
 .hw>span{display:inline-block}

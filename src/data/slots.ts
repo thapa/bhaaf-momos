@@ -2,6 +2,8 @@
 // (for example 'steamer-lid': '/img/steamer-lid.webp') and it replaces the drawn
 // placeholder everywhere that slot is used. Leave '' to keep the placeholder.
 export const SLOTS: Record<string, string> = {
+  'hero-wall': '/img/hero-wall.webp', // Behind the hero. Leave '' for plain red.
+  'hero-wall-phone': '/img/hero-wall-phone.webp',
   'steamer-lid': '/img/steamer-lid.webp',
   'steamer-tier-full': '/img/steamer-tier-full.webp',
   'steamer-tier-empty': '/img/steamer-tier-empty.webp',

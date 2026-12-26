@@ -8,6 +8,8 @@ Updated 2026-12-27. `main` holds the review changes, the picker's move to after 
 - All 22 image slots show photos. See [slots.md](slots.md) to replace one.
 - This folder is a git repository. `main` is on GitHub, pushed on 2026-12-27. The version before the review is commit `f688786`. The site is not published.
 
+- The branch `hero-photo` tries a photo behind the hero. It is not merged or pushed. Both pictures are stand-ins until the user makes prompts 23 and 24 in [image-prompts.md](image-prompts.md). The logo prompts are 25 and 26. No logo has been made.
+
 ## Run it
 
 From `clients/bhaaf-momos`: `npm install`, then `npm run dev` (http://localhost:4353) or `npm run build`. `npm run images` converts the photos.
@@ -19,6 +21,7 @@ On the production build of the current version, in desktop Chrome:
 | Check | Result |
 | --- | --- |
 | Interaction script, 47 checks | All passed. Checks for removed features were taken out or replaced |
+| Photo behind the hero, on `hero-photo` | All 47 checks passed. Text contrast against the photo, steam left out, is at least 4.7 to 1 at 7 sizes. Tested with reduced motion, no JavaScript and a photo that fails to load |
 | Wiping the "Find us" window | Tested with mouse, keyboard, a tap, a resize, a late font and reduced motion. 61 frames per second at 1440x900 |
 | "Start your plate" at 8 sizes, 360x640 to 1920x1080 | Heading, plate, tabs, price and "Add to plate" all on screen |
 | 8 widths from 320 to 1920, and two in reduced motion | No sideways scroll, no button or link on two lines, no cut-off text, no phone control under 44px |
@@ -83,6 +86,7 @@ Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=htt
 
 ## Review findings still open
 
+- On a phone held sideways (844x390), "Lift the lid." lies over the big name. This was there before the photo.
 - With a mouse, the shop photo is mostly fogged until it is wiped. This is the user's choice.
 - The first screen says "momos" only in small text, and does not show the opening hours.
 - The menu starts 6.7 screens down on desktop and 5.2 on tablets and phones. "Start your plate" and the Menu link go straight there, in about 1.2 seconds on desktop.
