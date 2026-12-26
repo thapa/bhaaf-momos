@@ -1,0 +1,25 @@
+---
+import { X } from '@lucide/astro';
+import Btn from './Btn.astro';
+import { HEAT, PICKUPS } from '../data/site';
+---
+<dialog class="drawer" data-drawer aria-labelledby="plate-title">
+  <div class="drawer-in">
+    <header><h2 id="plate-title" class="h3">Your plate</h2><button type="button" class="icon-btn" data-close-plate aria-label="Close plate"><X size={26} aria-hidden="true" /></button></header>
+    <div class="drawer-empty" data-plate-empty><p>Nothing on it yet. <a class="link" href="#styles" data-close-plate>Fix that.</a></p></div>
+    <div class="drawer-body" data-plate-body hidden>
+      <ul class="lines" data-plate-lines></ul>
+      <label class="field"><span>Chutney heat</span><select data-plate-heat>{HEAT.map((h, i) => <option value={i}>{h.name}, {h.gloss}</option>)}</select></label>
+      <label class="field"><span>Pick up</span><select data-plate-pickup>{PICKUPS.map((p) => <option>{p}</option>)}</select></label>
+      <p class="total"><span>Total</span><b class="price" data-plate-total>₹0</b></p>
+      <Btn class="btn-full" data-send-plate>Send on WhatsApp</Btn>
+      <div class="receipt" data-receipt hidden tabindex="-1">
+        <p class="label">This is the message that would be sent:</p>
+        <pre data-receipt-text></pre>
+        <Btn class="btn-full btn-line" data-copy-order>Copy order</Btn>
+      </div>
+      <p class="label" data-demo-note>Demo shop. No number is connected and nothing is sold.</p>
+    </div>
+  </div>
+</dialog>
+<p class="sr-only" role="status" data-announce></p>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Folds from '../components/Folds.astro';
+import Steamer from '../components/Steamer.astro';
+import Styles from '../components/Styles.astro';
+import Chutney from '../components/Chutney.astro';
+import Counter from '../components/Counter.astro';
+import Window from '../components/Window.astro';
+import Finale from '../components/Finale.astro';
+import Footer from '../components/Footer.astro';
+import PlateDrawer from '../components/PlateDrawer.astro';
+---
+<Base title="Bhaaf | Momos in Westvilla, Dinanagar" description="Hand-folded momos, steamed to order in Westvilla, Dinanagar. A demo site for a fictional shop.">
+  <a class="skip" href="#styles">Skip to the menu</a>
+  <div class="intro-stage" data-intro aria-hidden="true"><Mark width={4.5} class="intro-mark" /></div>
+  <Nav />
+  <main>
+    <Hero />
+    <Folds />
+    <Steamer />
+    <Styles />
+    <Chutney />
+    <Counter />
+    <Window />
+    <Finale />
+  </main>
+  <Footer />
+  <PlateDrawer />
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><i></i><span></span></div>
+  <script>import '../scripts/main.js';</script>
+</Base>

@@ -1,0 +1,30 @@
+---
+// One image slot. Shows the photo set in src/data/slots.ts, or the drawn
+// placeholder while that path is empty or if the photo fails to load.
+// A smaller copy named <file>-800.webp is offered to phones when it exists.
+// Never animate this <img> from a scene: animate a wrapper instead.
+import fs from 'node:fs';
+import { SLOTS, SLOT_SIZE, SLOT_SHOWN } from '../data/slots';
+interface Props { name: string; alt?: string; class?: string; eager?: boolean }
+const { name, alt = '', class: cls, eager = false } = Astro.props;
+const [w, h] = SLOT_SIZE[name];
+const drawn = `/placeholders/${name}.svg`;
+const photo = SLOTS[name];
+const small = photo.replace(/(\.\w+)$/, '-800$1');
+const shown = SLOT_SHOWN.find(([match]) => name.startsWith(match))?.[1];
+const pair = photo && shown && fs.existsSync(`public${small}`);
+---
+<img
+  data-slot={name}
+  class:list={['slot', cls]}
+  sizes={pair ? shown : undefined}
+  srcset={pair ? `${small} 800w, ${photo} 1254w` : undefined}
+  src={photo || drawn}
+  onerror={photo ? `this.onerror=null;this.removeAttribute('srcset');this.src='${drawn}'` : undefined}
+  width={w}
+  height={h}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  draggable="false"
+/>

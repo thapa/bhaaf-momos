@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import displayLatin from '@fontsource/baloo-paaji-2/files/baloo-paaji-2-latin-800-normal.woff2?url';
+import displayPa from '@fontsource/baloo-paaji-2/files/baloo-paaji-2-gurmukhi-800-normal.woff2?url';
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#C4161C" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayPa} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // "motion" turns on the pinned layouts. Without JavaScript, or with reduced
+      // motion, the page stays in its complete, unpinned form.
+      (function () {
+        var h = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.classList.add('motion');
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (location.hash || (nav && nav.type === 'back_forward')) return;
+        h.classList.add('intro');
+        // If the main script never takes over, the page must not stay covered.
+        window.__introGuard = setTimeout(function () { h.classList.remove('intro'); }, 4000);
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

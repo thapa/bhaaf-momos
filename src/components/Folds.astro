@@ -1,0 +1,45 @@
+---
+import Slot from './Slot.astro';
+import fs from 'node:fs';
+import { SLOTS } from '../data/slots';
+import { PLEATS, PLEAT_STEP, PLEAT_FLAP, PLEAT_LINE } from '../lib/pleat';
+// Every flap shows its own slice of the finished momo.
+const sealed = SLOTS['fold-sealed'];
+const sealedSmall = sealed.replace(/(\.\w+)$/, '-800$1');
+const dough = !sealed ? '/placeholders/fold-sealed.svg' : fs.existsSync(`public${sealedSmall}`) ? sealedSmall : sealed;
+const steps = [
+  ['Roll.', 'Thin at the rim, thicker in the middle.'],
+  ['Fill.', 'One spoon and a bit. Greed splits the dough.'],
+  ['Fold.', 'Eighteen pleats, then one twist to shut it.'],
+];
+---
+<section class="scene folds" id="folds" style="--len:300vh;--len-m:180vh">
+  <div class="stage folds-stage">
+    <h2 class="title folds-title"><span class="ft ft-1">Eighteen folds.</span> <span class="ft ft-2">Miss one and it leaks.</span></h2>
+    <div class="folds-num motion-only" aria-hidden="true">1</div>
+    <div class="dough motion-only">
+      <div class="dough-drop"><div class="dough-in">
+        <div class="d-layer d-disc"><Slot name="fold-disc" alt="A round of dough being folded into a momo" /></div>
+        <div class="d-layer d-fill"><Slot name="fold-filling" /></div>
+        <svg class="d-layer d-pleats" viewBox="-120 -120 240 240" aria-hidden="true">
+          <defs><clipPath id="flap"><path d={PLEAT_FLAP} /></clipPath></defs>
+          <g class="pleat-twist">
+            {Array.from({ length: PLEATS }, (_, i) => (
+              <g transform={`rotate(${i * PLEAT_STEP})`}><g class="flap"><g clip-path="url(#flap)"><image href={dough} x="-120" y="-120" width="240" height="240" transform={`rotate(${-i * PLEAT_STEP})`} /></g><path d={PLEAT_LINE} fill="none" stroke="#5E4D36" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round" /></g></g>
+            ))}
+          </g>
+        </svg>
+        <div class="d-layer d-sealed"><Slot name="fold-sealed" /></div>
+      </div></div>
+    </div>
+    <ol class="folds-steps motion-only">
+      {steps.map(([a, b]) => <li><b class="h3">{a}</b><span>{b}</span></li>)}
+      <li class="folds-end"><b class="h3">Now it can go in.</b></li>
+    </ol>
+    <ol class="folds-static static-only">
+      <li><Slot name="fold-disc" alt="A flat round of dough" /><b class="h3">Roll</b><span>{steps[0][1]}</span></li>
+      <li><span class="fs-pair"><Slot name="fold-disc" /><Slot name="fold-filling" alt="Filling on the dough" /></span><b class="h3">Fill</b><span>{steps[1][1]}</span></li>
+      <li><Slot name="fold-sealed" alt="A finished momo with eighteen pleats, from above" /><b class="h3">Fold ×18</b><span>{steps[2][1]}</span></li>
+    </ol>
+  </div>
+</section>

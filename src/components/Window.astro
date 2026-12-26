@@ -1,0 +1,31 @@
+---
+import { MapPin, Clock, Layers, PackageOpen, Droplets, Banknote } from '@lucide/astro';
+import Slot from './Slot.astro';
+import Btn from './Btn.astro';
+import { SHOP } from '../data/site';
+const facts = [
+  [Layers, 'Veg and chicken steam in separate tiers.'],
+  [PackageOpen, 'Packed with a vented lid, so nothing goes soggy.'],
+  [Droplets, 'Chutney packed on the side.'],
+  [Banknote, 'Cash or UPI at the counter.'],
+];
+---
+<section class="window" id="find-us">
+  <div class="glass" data-glass data-cursor="Wipe">
+    <Slot name="shop-window" alt="A small momo shop at night, lit warm, with a tall steamer on the counter" />
+    <canvas class="fog motion-only" data-fog aria-hidden="true"></canvas>
+    <span class="glass-pa static-only" lang="pa" aria-hidden="true">{SHOP.gurmukhi}</span>
+    <button class="chip motion-only" type="button" data-clear-glass>Clear the glass</button>
+  </div>
+  <div class="find">
+    <h2 class="title find-title" data-split>Fog outside. Steam inside.</h2>
+    <dl class="find-facts">
+      <div><dt><MapPin size={22} aria-hidden="true" /><span class="sr-only">Address</span></dt><dd>{SHOP.address}</dd></div>
+      <div><dt><Clock size={22} aria-hidden="true" /><span class="sr-only">Hours</span></dt><dd>{SHOP.hours}</dd></div>
+    </dl>
+    {SHOP.mapUrl
+      ? <Btn href={SHOP.mapUrl} magnetic>Get directions</Btn>
+      : <Btn magnetic data-copy-address={`${SHOP.name}, ${SHOP.address}`}>Copy address</Btn>}
+    <ul class="find-list">{facts.map(([Icon, t]) => <li><Icon size={22} aria-hidden="true" />{t}</li>)}</ul>
+  </div>
+</section>

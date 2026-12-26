@@ -1,0 +1,10 @@
+---
+// Brand mark: the eighteen pleats of a momo from above, one stroke each.
+import { MARK_STROKE, PLEATS, PLEAT_STEP } from '../lib/pleat';
+const { width = 5, class: cls } = Astro.props;
+---
+<svg class={cls} viewBox="-104 -104 208 208" aria-hidden="true" fill="none" stroke="currentColor" stroke-width={width} stroke-linecap="round">
+  <g class="mark-twist">
+    {Array.from({ length: PLEATS }, (_, i) => <g transform={`rotate(${i * PLEAT_STEP})`}><path d={MARK_STROKE} /></g>)}
+  </g>
+</svg>

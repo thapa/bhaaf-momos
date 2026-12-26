@@ -1,0 +1,31 @@
+# Brief
+
+## Supplied by the user
+
+- "A website for a Fictional Momo selling business in Westvilla dinanagar."
+- Build it from the prompt written in the same session.
+- Pause testing, because it may need to happen after the images.
+- Write the image prompts for Nano Banana 3 or ChatGPT 2.6.
+- All 22 images, added to `raw-images/` on 2026-12-26.
+
+## Assumed
+
+Everything below was invented and can be changed.
+
+- **Name:** Bhaaf (ਭਾਫ਼, Punjabi for "steam"). **Tagline:** "Lift the lid."
+- **Audience:** people nearby, mostly on phones, choosing something to eat.
+- **Main action:** build a plate and send it as an order message.
+- **Style:** bold and cinematic. Steam is the idea that runs through every scene.
+- **Scope:** one page: hero, folds, steamer, styles, chutney, combos, find us, finale, footer, order drawer.
+- **Menu, prices, hours, packing claims:** demo values in `src/data/site.ts`.
+
+## Constraints
+
+- Label the shop as a demo. No payment, invented reviews or business structured data.
+- Do not generate images during the build. Use labelled placeholder slots.
+- Work for touch, keyboard and reduced motion.
+
+## Pending
+
+- WhatsApp number and map link, if the shop becomes real.
+- Domain and hosting.

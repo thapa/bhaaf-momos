@@ -1,0 +1,12 @@
+---
+import { SHOP } from '../data/site';
+---
+<footer class="foot">
+  <div class="foot-row">
+    <nav aria-label="Footer"><a href="#folds">Folds</a><a href="#styles">Styles</a><a href="#chutney">Chutney</a><a href="#find-us">Find us</a></nav>
+    <p>{SHOP.address}<br />{SHOP.hours}</p>
+    <p>Demo shop. Bhaaf is fictional and nothing is sold.</p>
+  </div>
+  <div class="foot-word" aria-hidden="true">{[...SHOP.wordmark].map((c) => <span class="hw"><span>{c}</span></span>)}</div>
+  <div class="steam foot-steam" data-steam="foot"></div>
+</footer>

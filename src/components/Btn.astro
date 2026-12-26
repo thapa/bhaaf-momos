@@ -1,0 +1,7 @@
+---
+// Magnetic button: the outer control stays still, the whole painted shell moves.
+interface Props { href?: string; class?: string; magnetic?: boolean; [k: string]: any }
+const { href, class: cls, magnetic = false, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class:list={['btn', cls]} href={href} type={href ? undefined : 'button'} data-magnetic={magnetic ? '' : undefined} {...rest}><span class="btn-shell"><slot /></span></Tag>

@@ -1,0 +1,30 @@
+---
+import Slot from './Slot.astro';
+import Btn from './Btn.astro';
+import { SHOP, STYLES, rupees } from '../data/site';
+---
+<section class="scene hero" id="top" style="--len:80vh;--len-m:0vh">
+  <div class="stage hero-stage">
+    <h1 class="sr-only">Bhaaf, momos in Westvilla, Dinanagar</h1>
+    <div class="hero-word" aria-hidden="true">{[...SHOP.wordmark].map((c) => <span class="hw"><span>{c}</span></span>)}</div>
+    <div class="steamer hero-steamer">
+      <div class="part" data-part="pot"><Slot name="steamer-pot" eager /></div>
+      <div class="part" data-part="full"><Slot name="steamer-tier-full" eager alt="An aluminium steamer full of white, hand-pleated momos" /></div>
+      <div class="steam hero-steam" data-steam="hero"></div>
+      <div class="part" data-part="lid"><Slot name="steamer-lid" eager /></div>
+    </div>
+    <div class="hero-left">
+      <p class="h3">{SHOP.tagline}</p>
+      <p>Hand-folded momos, steamed to order in Westvilla, Dinanagar.</p>
+    </div>
+    <div class="hero-right">
+      <p class="hero-pa"><span lang="pa">{SHOP.gurmukhi}</span><span class="label">Bhaaf. Punjabi for steam.</span></p>
+      <div class="hero-cta">
+        <Btn href="#styles" magnetic data-plate-cta>Start your plate</Btn>
+        <a class="link" href="#find-us">Find us</a>
+      </div>
+      <p class="label">Full plate from {rupees(STYLES[0].full)} (demo)</p>
+    </div>
+    <div class="hero-dark" aria-hidden="true"></div>
+  </div>
+</section>
