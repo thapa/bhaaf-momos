@@ -1,6 +1,6 @@
 # Image prompts
 
-26 prompts for the Bhaaf site, written for **Nano Banana 3** and **ChatGPT (GPT Image 2.6)**. The same prompt works in both. Images 1 to 22 were made by the user on 2026-12-26 and are on the site. Added on 2026-12-27 and not made yet: the [hero background](#group-6-the-hero-background) and the [logo](#group-7-the-logo).
+26 prompts for the Bhaaf site, written for **Nano Banana 3** and **ChatGPT (GPT Image 2.6)**. The same prompt works in both. Images 1 to 22 were made by the user on 2026-12-26 and are on the site. The [hero background](#group-6-the-hero-background) and the [logo](#group-7-the-logo) followed on 2026-12-27.
 
 ## How to use this
 
@@ -384,7 +384,7 @@ Fully transparent background, clean edges. No dough, no bowl, no spoon, no cast 
 
 ## Group 6: the hero background
 
-A trial on the branch `hero-photo`. The site already shows a stand-in, made from the wall and counter in our own `shop-window` photo. These two prompts replace it with a real picture.
+Made by the user on 2026-12-27. They are on the branch `hero-photo`.
 
 ### 23. `hero-wall` (16:9)
 
@@ -421,7 +421,7 @@ Leave everything empty. No people, no food, no pots, no steam, no text, no logo,
 
 ## Group 7: the logo
 
-The site uses two different symbols today: a burst of 18 lines in the header and a side-on momo in the browser tab. One logo should replace both.
+Made by the user on 2026-12-27. It replaced two different symbols: a burst of 18 lines in the header and a side-on momo in the browser tab.
 
 Do not ask for the Punjabi name ਭਾਫ਼ in the picture. Image tools often misspell Gurmukhi. The site sets it in a real font.
 

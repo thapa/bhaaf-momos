@@ -1,10 +1,10 @@
 ---
 import { Menu, X } from '@lucide/astro';
-import Mark from './Mark.astro';
+import Logo from './Logo.astro';
 import { LINKS } from '../data/site';
 ---
 <header class="nav" data-nav>
-  <a class="nav-brand" href="#top" aria-label="Bhaaf, back to top"><Mark width={9} class="nav-mark" /><span>Bhaaf</span></a>
+  <a class="nav-brand" href="#top" aria-label="Bhaaf, back to top"><Logo class="nav-logo" /></a>
   <nav class="nav-links" aria-label="Main">
     {LINKS.map(([t, h]) => <a href={h}>{t}</a>)}
   </nav>

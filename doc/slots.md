@@ -19,9 +19,9 @@ The command writes the WebP files to `public/img/`, plus an 800 pixel copy of th
 - **Shadows:** no cast shadow on cut-outs, because the page colour changes behind them. The five styles may keep a small contact shadow under each momo.
 - **Size:** the sizes below are ideal. The smallest that still looks sharp is 1536 pixels wide for cut-outs and 2048 for full scenes.
 
-## Hero background, on trial
+## Hero background
 
-`hero-wall` (16:9, 1920 pixels wide or more) and `hero-wall-phone` (9:16, 1080 or more) sit behind the hero. Both are stand-ins made from the `shop-window` photo. Save the real ones over them in `raw-images/`, then run `npm run images hero-wall hero-wall-phone`.
+`hero-wall` (16:9, 1920 pixels wide or more) and `hero-wall-phone` (9:16, 1080 or more) sit behind the hero. To replace them, save the new ones over them in `raw-images/`, then run `npm run images hero-wall hero-wall-phone`.
 
 - The counter's back edge must sit 68% down in the wide picture and 54% down in the tall one, so the steamer stands on it.
 - Keep the wall no brighter than `#D01A20`, or the cream text gets hard to read.

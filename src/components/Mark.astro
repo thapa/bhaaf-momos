@@ -1,10 +1,17 @@
 ---
-// Brand mark: the eighteen pleats of a momo from above, one stroke each.
-import { MARK_STROKE, PLEATS, PLEAT_STEP } from '../lib/pleat';
-const { width = 5, class: cls } = Astro.props;
+// The momo from the logo, in parts, for the intro: the body lands, the pleats
+// open, then the steam is drawn out of the knot by the stroke in the mask.
+import { MOMO, PLEAT_CUTS } from '../lib/logo';
+const { class: cls } = Astro.props;
 ---
-<svg class={cls} viewBox="-104 -104 208 208" aria-hidden="true" fill="none" stroke="currentColor" stroke-width={width} stroke-linecap="round">
-  <g class="mark-twist">
-    {Array.from({ length: PLEATS }, (_, i) => <g transform={`rotate(${i * PLEAT_STEP})`}><path d={MARK_STROKE} /></g>)}
+<svg class={cls} viewBox="-1 -112 102 113" aria-hidden="true">
+  <mask id="mark-mask" maskUnits="userSpaceOnUse" x="-1" y="-114" width="102" height="116">
+    <path d="M-1-62H101V2H-1Z" fill="#fff" />
+    <circle cx="52" cy="-66" r="7.6" fill="#fff" />
+    <path class="mark-steam" d="M49.3-62.5C42.5-67.1 39.1-73.9 41.9-79.6C45.9-87 56.2-88.7 64.1-92.1C72.1-95.5 73.2-103.5 62-114" fill="none" stroke="#fff" stroke-width="20" />
+  </mask>
+  <g class="mark-momo">
+    <path d={MOMO} fill="currentColor" mask="url(#mark-mask)" />
+    {PLEAT_CUTS.map((d) => <path class="mark-cut" d={d} />)}
   </g>
 </svg>

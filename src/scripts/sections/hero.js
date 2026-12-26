@@ -11,8 +11,10 @@ export function initIntro(fonts) {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const heroImages = $$('.hero-steamer img, .hero-wall img').map((i) => i.decode().catch(() => {}));
   gsap.timeline()
-    .from('.intro-mark path', { drawSVG: '0% 0%', duration: 0.5, stagger: 0.04, ease: 'power2.out' })
-    .to('.intro-mark .mark-twist', { rotation: 40, scale: 0.86, svgOrigin: '0 0', duration: 0.5, ease: 'move' }, 1.05);
+    .set('.intro-mark', { opacity: 1 })
+    .from('.mark-momo', { scaleX: 0.7, scaleY: 0, svgOrigin: '50 0', duration: 0.55, ease: 'back.out(1.6)' })
+    .from('.mark-cut', { scale: 0, svgOrigin: '50 -62', duration: 0.45, stagger: 0.04, ease: 'power2.out' }, 0.35)
+    .from('.mark-steam', { drawSVG: '0% 0%', duration: 0.75, ease: 'power2.inOut' }, 0.7);
   return Promise.race([Promise.all([fonts, ...heroImages, wait(1600)]), wait(2600)]).then(() => {
     root.dataset.intro = Math.round(performance.now() - t0);
     gsap.to(stage, {

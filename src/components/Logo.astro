@@ -1,0 +1,9 @@
+---
+// The full logo: momo and name, in one colour.
+import { MOMO, PLEAT_CUTS, NAME } from '../lib/logo';
+const { class: cls } = Astro.props;
+---
+<svg class={cls} viewBox="-1 -112 299 113" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+  <path class="logo-momo" d={MOMO + PLEAT_CUTS.join('')} />
+  <path d={NAME} />
+</svg>
