@@ -59,7 +59,7 @@ The user asked for the busy elements to go. The rule: keep whatever shows the fo
 
 ## A photo behind the hero, and a logo, 2026-12-27
 
-On the branch `hero-photo`, not merged. The user made the real pictures and asked for them to be added.
+The user made the real pictures and asked for them to be added. Merged into `main` the same day.
 
 | Choice | Why |
 | --- | --- |

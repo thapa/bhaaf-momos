@@ -384,7 +384,7 @@ Fully transparent background, clean edges. No dough, no bowl, no spoon, no cast 
 
 ## Group 6: the hero background
 
-Made by the user on 2026-12-27. They are on the branch `hero-photo`.
+Made by the user on 2026-12-27.
 
 ### 23. `hero-wall` (16:9)
 

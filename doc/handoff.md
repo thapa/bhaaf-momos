@@ -8,7 +8,7 @@ Updated 2026-12-27. `main` holds the review changes, the picker's move to after 
 - All 22 image slots show photos. See [slots.md](slots.md) to replace one.
 - This folder is a git repository. `main` is on GitHub, pushed on 2026-12-27. The version before the review is commit `f688786`. The site is not published.
 
-- The branch `hero-photo` holds the photo behind the hero and the new logo, both from pictures the user made on 2026-12-27. It is pushed to GitHub and not merged into `main`.
+- The photo behind the hero and the new logo, both from pictures the user made, were merged into `main` from `hero-photo` and pushed on 2026-12-27.
 - The logo is in the header, the browser tab icon and the intro. Its shapes are in `src/lib/logo.ts`, traced from `raw-images/logo-symbol.png` and `raw-images/logo.png`. The big BHAAF in the hero and footer still uses the site font.
 - `doc/preview.jpg` still shows the old hero and logo.
 
@@ -23,7 +23,7 @@ On the production build of the current version, in desktop Chrome:
 | Check | Result |
 | --- | --- |
 | Interaction script, 47 checks | All passed. Checks for removed features were taken out or replaced |
-| Final hero photos and logo, on `hero-photo` | The build works. 26 of the 47 interaction checks were run (phone, intro, picker) and all passed. 8 widths and two in reduced motion are clean. **Stopped before they finished:** the other 21 interaction checks, the Tab key, and the photo failing to load. All of these passed with the stand-in photos and the old logo |
+| Final hero photos and logo | All 47 interaction checks passed. 8 widths and two in reduced motion are clean. The Tab key works forwards, backwards, fast and in reduced motion. If the photo fails to load, the hero falls back to red |
 | Wiping the "Find us" window | Tested with mouse, keyboard, a tap, a resize, a late font and reduced motion. 61 frames per second at 1440x900 |
 | "Start your plate" at 8 sizes, 360x640 to 1920x1080 | Heading, plate, tabs, price and "Add to plate" all on screen |
 | 8 widths from 320 to 1920, and two in reduced motion | No sideways scroll, no button or link on two lines, no cut-off text, no phone control under 44px |
