@@ -14,7 +14,8 @@
 | Move the picker from after the hero to after the steaming scene | Claude | Done and tested | |
 | Remove the busy elements, run the AI slop test and fix what it finds | Claude | Done and tested | |
 | Bring back the wipeable window in Find us | Claude | Done and tested | |
-| Decide whether to merge `menu-first` into `main` | User | Waiting | |
+| Merge `menu-first` into `main` | Claude | Done, at the user's request | |
+| Decide whether to push `main` to GitHub | User | Waiting | |
 | Remaining review findings, listed in `handoff.md` | Pending | Not started | The user's choice |
 | Try it on a real phone, and in Safari and Firefox | Pending | Not started | |
 | Confirm the Punjabi spelling | Pending | Not started | A Punjabi reader |

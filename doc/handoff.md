@@ -1,12 +1,12 @@
 # Handoff
 
-Updated 2026-12-27. The branch `menu-first` holds the review changes, the picker's move to after the steaming scene, the removal of busy elements, and the return of the window you wipe with the mouse. It is tested and not merged. [decisions.md](decisions.md) lists what was removed and why.
+Updated 2026-12-27. `main` holds the review changes, the picker's move to after the steaming scene, the removal of busy elements, and the return of the window you wipe with the mouse. All of it is tested. It was built on the branch `menu-first`, merged on 2026-12-27. [decisions.md](decisions.md) lists what was removed and why.
 
 ## State
 
 - All sections, motion and interactions are built.
 - All 22 image slots show photos. See [slots.md](slots.md) to replace one.
-- This folder is a git repository. `main` holds the version before the review. `menu-first` has not been pushed or merged. The site is not published.
+- This folder is a git repository. The merge into `main` has not been pushed, so GitHub still has the version before the review (`f688786`). The site is not published.
 
 ## Run it
 
