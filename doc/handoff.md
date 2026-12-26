@@ -6,7 +6,7 @@ Updated 2026-12-27. `main` holds the review changes, the picker's move to after 
 
 - All sections, motion and interactions are built.
 - All 22 image slots show photos. See [slots.md](slots.md) to replace one.
-- This folder is a git repository. The merge into `main` has not been pushed, so GitHub still has the version before the review (`f688786`). The site is not published.
+- This folder is a git repository. `main` is on GitHub, pushed on 2026-12-27. The version before the review is commit `f688786`. The site is not published.
 
 ## Run it
 
