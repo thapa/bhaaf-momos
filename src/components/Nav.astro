@@ -10,7 +10,6 @@ import { LINKS } from '../data/site';
   </nav>
   <div class="nav-actions">
     <button class="plate-pill" type="button" data-open-plate aria-haspopup="dialog">
-      <span class="plate-icon" aria-hidden="true"><i class="pi-lid"></i><i class="pi-plate"></i><i class="pi-puff"></i></span>
       <span>Plate (<span data-plate-count>0</span>)</span>
     </button>
     <button class="menu-btn" type="button" data-open-menu aria-haspopup="dialog" aria-label="Open menu"><Menu size={26} aria-hidden="true" /></button>
@@ -21,5 +20,4 @@ import { LINKS } from '../data/site';
   <nav aria-label="Main, mobile">
     {LINKS.map(([t, h]) => <a href={h}><span>{t}</span></a>)}
   </nav>
-  <p lang="pa" class="menu-pa">ਭਾਫ਼</p>
 </dialog>

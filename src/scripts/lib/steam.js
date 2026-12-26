@@ -1,45 +1,15 @@
-// Steam: three soft textures painted once, then only transforms and opacity.
+// Steam: three soft pictures (.tx0 to .tx2 in global.css), moved with transforms and opacity only.
 import { gsap, $$, reduced } from './util.js';
-
-let urls;
-export function steamTextures() {
-  if (urls) return urls;
-  urls = [11, 29, 53].map((seed) => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 256;
-    const g = c.getContext('2d');
-    let s = seed;
-    const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    for (let i = 0; i < 34; i++) {
-      const a = r() * 6.283, d = Math.sqrt(r()) * 62;
-      const x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d, q = 26 + r() * 40;
-      const grad = g.createRadialGradient(x, y, 0, x, y, q);
-      grad.addColorStop(0, 'rgba(255,250,242,.17)');
-      grad.addColorStop(1, 'rgba(255,250,242,0)');
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 256, 256);
-    }
-    return c.toDataURL('image/png');
-  });
-  // One shared rule per texture, so a new puff never has to parse the image again.
-  const css = document.createElement('style');
-  css.textContent = urls.map((u, i) => `.tx${i}{background-image:url(${u})}`).join('');
-  document.head.append(css);
-  return urls;
-}
 
 const PRESET = {
   //        sprites (wide, narrow)  size of box width   rise        seconds    peak
   hero: { n: [14, 7], size: [0.34, 0.6], rise: [260, 420], dur: [4.5, 8], peak: 0.85 },
-  gap: { n: [3, 2], size: [0.3, 0.5], rise: [60, 130], dur: [2.6, 4.4], peak: 0.7 },
-  thali: { n: [6, 4], size: [0.3, 0.5], rise: [120, 220], dur: [3.5, 6], peak: 0.6 },
+  gap: { n: [4, 3], size: [0.45, 0.75], rise: [40, 100], dur: [3.2, 5.2], peak: 0.45 },
   finale: { n: [14, 7], size: [0.4, 0.7], rise: [140, 320], dur: [5, 9], peak: 0.9 },
-  foot: { n: [10, 6], size: [0.22, 0.36], rise: [40, 110], dur: [5, 9], peak: 0.95 },
 };
 
 export function mountSteam(el, wide) {
   const p = PRESET[el.dataset.steam];
-  steamTextures();
   const rnd = gsap.utils.random;
   const puffs = [];
   const count = p.n[wide ? 0 : 1];
@@ -73,8 +43,6 @@ export function mountSteam(el, wide) {
   const io = new IntersectionObserver(([e]) => loops.forEach((l) => (e.isIntersecting && !document.hidden ? l.play() : l.pause())), { rootMargin: '10% 0px' });
   io.observe(el);
   return {
-    el,
-    puffs,
     destroy() {
       io.disconnect();
       loops.forEach((l) => l.kill());
@@ -83,10 +51,9 @@ export function mountSteam(el, wide) {
   };
 }
 
-// One quick burst, for lids landing and orders going out.
+// One quick burst, for the lid landing.
 export function puffBurst(el, { n = 5, spread = 90, rise = 120, size = 40 } = {}) {
   if (reduced()) return;
-  steamTextures();
   for (let i = 0; i < n; i++) {
     const b = document.createElement('i');
     b.className = `puff tx${i % 3}`;

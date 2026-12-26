@@ -12,6 +12,7 @@
 | Review with the design-taste-frontend skill | Claude | Done | |
 | Button landing, plain headings, Menu and Combos links (branch `menu-first`) | Claude | Done and tested | |
 | Move the picker from after the hero to after the steaming scene | Claude | Done and tested | |
+| Remove the busy elements, run the AI slop test and fix what it finds | Claude | Done and tested | |
 | Decide whether to merge `menu-first` into `main` | User | Waiting | |
 | Remaining review findings, listed in `handoff.md` | Pending | Not started | The user's choice |
 | Try it on a real phone, and in Safari and Firefox | Pending | Not started | |

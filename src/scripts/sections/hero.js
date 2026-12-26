@@ -1,4 +1,4 @@
-import { gsap, $, $$, clamp, finePointer, responsive, vh } from '../lib/util.js';
+import { gsap, $, $$, finePointer, responsive, vh } from '../lib/util.js';
 
 // Resolves when the hero may start building. Skipped (instantly) for reduced
 // motion, deep links and back/forward, which never get the "intro" class.
@@ -23,7 +23,7 @@ export function initIntro(fonts) {
   });
 }
 
-export function initHero(intro, steams) {
+export function initHero(intro) {
   const root = $('#top');
   const lid = $('[data-part=lid]', root);
   const steamEl = $('[data-steam=hero]', root);
@@ -72,22 +72,11 @@ export function initHero(intro, steams) {
 
     const off = [];
     if (wide && finePointer()) {
-      const x = gsap.quickTo('.hero-word', 'x', { duration: 1, ease: 'power3' });
       const tilt = { rx: gsap.quickTo(s, 'rx', { duration: 0.7, ease: 'power3', onUpdate: pose }), ry: gsap.quickTo(s, 'ry', { duration: 0.7, ease: 'power3', onUpdate: pose }) };
-      const puffs = new Map();
       const move = (e) => {
         const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-        x(nx * -24);
         tilt.rx(ny * -12);
         tilt.ry(nx * 12);
-        // Steam leans away from the pointer, up to 40px.
-        const box = steamEl.getBoundingClientRect();
-        (steams.all?.find((q) => q.el === steamEl)?.puffs || []).forEach((p) => {
-          if (!puffs.has(p)) puffs.set(p, gsap.quickTo(p, 'x', { duration: 1.4, ease: 'power2' }));
-          const dx = box.left + p.offsetLeft + p.offsetWidth / 2 - e.clientX;
-          const near = clamp(0, 1, 1 - Math.abs(dx) / 420);
-          puffs.get(p)(Math.sign(dx) * near * 40);
-        });
       };
       root.addEventListener('pointermove', move, { passive: true });
       off.push(() => root.removeEventListener('pointermove', move));

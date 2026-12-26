@@ -6,11 +6,11 @@ import Btn from './Btn.astro';
   <div class="stage finale-stage">
     <div class="fin-tray"><Slot name="finale-tray" alt="A full tray of steamed momos from above" /></div>
     <h2 class="fin-title"><span class="fw fw-1"><span class="fw-in">Lift</span></span> <span class="fw fw-2"><span class="fw-in">the lid.</span></span></h2>
-    <div class="steam fin-steam" data-steam="finale"></div>
+    <div class="steam fin-steam" data-steam="finale" aria-hidden="true"></div>
     <div class="fin-lid motion-only"><div class="fin-lid-in"><Slot name="finale-lid" /></div></div>
     <div class="fin-cta">
       <p class="h3">They're ready.</p>
-      <Btn href="#styles" magnetic data-plate-cta>Start your plate</Btn>
+      <Btn href="#styles" data-plate-cta>Start your plate</Btn>
     </div>
   </div>
 </section>

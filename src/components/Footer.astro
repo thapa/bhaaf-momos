@@ -1,12 +1,11 @@
 ---
-import { LINKS, SHOP } from '../data/site';
+import { SHOP } from '../data/site';
 ---
 <footer class="foot">
   <div class="foot-row">
-    <nav aria-label="Footer">{LINKS.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
+    <p class="foot-name"><span class="h3" lang="pa">{SHOP.gurmukhi}</span> Punjabi for steam.</p>
     <p>{SHOP.address}<br />{SHOP.hours}</p>
     <p>Demo shop. Bhaaf is fictional and nothing is sold.</p>
   </div>
   <div class="foot-word" aria-hidden="true">{[...SHOP.wordmark].map((c) => <span class="hw"><span>{c}</span></span>)}</div>
-  <div class="steam foot-steam" data-steam="foot"></div>
 </footer>

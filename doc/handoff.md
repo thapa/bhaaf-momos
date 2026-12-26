@@ -1,6 +1,6 @@
 # Handoff
 
-Updated 2026-12-27. The changes from the review are on the branch `menu-first`, tested and not merged. The picker now follows the steaming scene, at the user's request. The branch name comes from the earlier version.
+Updated 2026-12-27. The branch `menu-first` holds the review changes, the picker's move to after the steaming scene, and the removal of busy elements. It is tested and not merged. [decisions.md](decisions.md) lists what was removed and why.
 
 ## State
 
@@ -14,26 +14,45 @@ From `clients/bhaaf-momos`: `npm install`, then `npm run dev` (http://localhost:
 
 ## Checks completed
 
-All on the production build with photos in place, in desktop Chrome. Repeated on `menu-first`, except photo fit, the last two rows and the two tables below. After the picker moved, everything was repeated again except the magnetic buttons and JavaScript off, and the visual walk covered hero to chutney only.
+On the production build of the current version, in desktop Chrome:
 
 | Check | Result |
 | --- | --- |
-| Photo fit | All but one edge measured within about 2% of the drawing, and transparency is real. Three styles sit slightly lower than drawn |
-| Interaction script, 43 checks | All passed, after one fix: the steam no longer covered the top 42px when the colour changed |
-| "Start your plate" at 8 sizes, 360x640 to 1920x1080 | Heading, plate, tabs, price and "Add to plate" all on screen. On the two shortest phones the Size choice needs a small scroll |
-| Dark screens after the hero, at 1024, 1440 and 1920 | None. The first test run missed this fault: about half a screen was plain black |
-| Nearly empty screens between hero and chutney, at 375, 390, 768, 1024, 1440 and 1920 wide | None. On phones and tablets the dough now shows with its heading, because the heading sat alone on black |
-| Visual walk at 1440x900, 1024x768, 768x1024, 390x844 and 375x667 | Looked at. Clear, no console errors or failed requests |
-| Reduced motion at 1440x900 and 390x844 | Looked at. Clear |
-| Tab key, forwards, backwards and in reduced motion | Every stop reached, visible and outlined. After very fast tabbing, a control takes up to 0.7s to slide into view |
-| Magnetic buttons | All four follow the pointer and return |
-| JavaScript off | Text and photos all show. Ordering needs JavaScript. On `menu-first`, looked at in hero, menu, chutney, combos and find us |
-| A photo that fails to load | The drawn placeholder shows |
-| Text contrast, calculated earlier | All text pairs pass WCAG AA |
+| Interaction script, 41 checks | All passed. Checks for removed features were taken out or replaced |
+| "Start your plate" at 8 sizes, 360x640 to 1920x1080 | Heading, plate, tabs, price and "Add to plate" all on screen |
+| 8 widths from 320 to 1920, and two in reduced motion | No sideways scroll, no button or link on two lines, no cut-off text, no phone control under 44px |
+| Text contrast, 183 pieces of text on every colour | All pass. The lowest is 5.2 to 1, and 4.5 is needed |
+| Focus outline contrast | Lowest is 3.3 to 1, and 3 is needed |
+| Steam covers the screen when the colour changes, 4 sizes | Passed |
+| Keyboard focus in the picker on three short screens | Never hidden behind the price bar |
+| Tab key, forwards, backwards and in reduced motion | Every stop reached, visible and outlined |
+| Reduced motion at 1440x900 and 390x844 | Clear, no errors |
+| Nearly empty screens between hero and chutney at 390, 1024 and 1440 | None |
+| Every section at 1440x900 and 390x844 | Looked at. Clear, no console errors |
+| First visit in a newly opened browser | The page no longer freezes. Longest block about 0.2 to 0.3s, was 4.6 to 7.1s |
+| JavaScript off, at 1440x900 | Looked at. Text and photos all show. Ordering needs JavaScript |
+| Page weight | First view 1.2 MB. Whole page 2.7 MB on a phone and 3.2 MB on desktop |
+
+Not repeated since the clutter was removed: photo fit, and a photo that fails to load. Both passed before.
+
+### AI slop test
+
+The Hallmark skill's 58 rules, plus the Impeccable skill's detector.
+
+- 52 rules pass. Nine of these needed a fix, such as raw colours in the code, uneven spacing, missing pressed states and buttons with two hover effects.
+- Four are broken on purpose:
+  - **23, one colour over 5% of the screen.** Full red and coloured backgrounds are the look of the site.
+  - **24, spacing in steps of 4px.** Button text is nudged 2 to 3px to look centred, because these fonts sit high.
+  - **55, capital headings with tight lines.** The gap between lines measures 23% of the letter size and commas use 12%, so nothing touches.
+  - **56, two things stuck to the top.** Pinned scenes start at the top of the screen. The nav slides in above them and covers no heading at the sizes checked.
+- Two do not apply: 20 asks for a stamp that only pages built with Hallmark carry, and 25 is about long text, which the page has none of.
+- The detector gave one warning, about an image with no source in `Slot.astro`. It is a false alarm: the source is filled in when the page is built.
+
+Claude's own scores out of 5, before and after: idea 4 and 4, hierarchy 3 and 4, finish 4 and 4, specific to this shop 5 and 5, restraint 2 and 4, variety 4 and 4.
 
 ### Frame rate
 
-Measured on 2026-12-26, before `menu-first`.
+Measured on 2026-12-26, before `menu-first` and before the clutter was removed. Not measured since.
 
 | Scene | Desktop | Phone size, processor slowed 4x |
 | --- | --- | --- |
@@ -44,25 +63,15 @@ Measured on 2026-12-26, before `menu-first`.
 
 At half processor speed, folds and steamer ran at about 60 fps. These are simulations, not a real phone.
 
-### Page weight
-
-Measured on 2026-12-26, before `menu-first`.
-
-| | First view | Whole page |
-| --- | --- | --- |
-| Phone | 1.3 MB | 2.8 MB |
-| Desktop | 1.2 MB | 3.0 MB |
-
 ## Changed when the photos went in
 
 - `Slot.astro` loads the photo directly, with a smaller copy for phones. `lib/slots.js` is gone.
 - The pleats, the momos' places on the thali and the thali's light were adjusted to suit the photos.
 - `main.js` marks far-off scenes `away`, and `global.css` drops their layers.
-- With reduced motion, ਭਾਫ਼ sits on the counter front, clear of the bulbs.
 
 ## Repeat the checks
 
-Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=http://127.0.0.1:4354/`, then run from `.qa/`: `behave.mjs intro,styles,phone`, `behave.mjs scrubs,heat`, `tabs.mjs`, `mag.mjs`, `nojs2.mjs`, `walk.mjs <desk|tab|ipad|phone|sephone|rm|rmphone>`, and `perf.mjs` on its own.
+Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=http://127.0.0.1:4354/`, then run from `.qa/`: `behave.mjs intro,styles,phone`, `behave.mjs scrubs,heat`, `tabs.mjs`, `gates-size.mjs`, `gates-tone.mjs`, `nojs2.mjs`, `walk.mjs <desk|tab|ipad|phone|sephone|rm|rmphone>`, and `perf.mjs` on its own.
 
 `.qa/` is ignored by git. It borrows Playwright from `clients/vesper/node_modules` and uses the installed Chrome.
 
@@ -73,12 +82,11 @@ Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=htt
 
 ## Review findings still open
 
-- The shop photo stays fogged for mouse users until they wipe it or press the button.
 - The first screen says "momos" only in small text, and does not show the opening hours.
-- The menu starts 7 screens down on desktop and 5.4 on phones. "Start your plate" and the Menu link go straight there, in about 1.2 seconds on desktop.
+- The menu starts 6.7 screens down on desktop and 5.2 on tablets and phones. "Start your plate" and the Menu link go straight there, in about 1.2 seconds on desktop.
 - Combos start about 9 screens down on desktop and 7 on phones. The Combos link goes straight there.
 - Some tablet and phone sections are shorter than the screen, so the next one shows underneath.
-- The logo, "Find us" and footer links are under 44px tall on phones.
+- After very fast tabbing, a combo's button takes about 0.3s to fade in.
 - Shared links have no preview picture.
 - The `combo-solo` plate has hard wedges of light, and `finale-tray` is stretched 1.6 times at 820px.
 
@@ -99,11 +107,11 @@ Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=htt
 | --- | --- | --- |
 | Intro and hero | 18 strokes draw a momo; the lid lifts, then shuts as you scroll | `hero.js` |
 | Folded 18 times | Dough rolls, fills and folds, with a matching count | `folds.js` |
-| Twelve minutes | Steamer comes apart, closes, and twelve ticks light; Peek | `steamer.js` |
+| Twelve minutes | Steamer comes apart, steams, and closes with one puff | `steamer.js` |
 | Five momo styles | Thali turns; steam wipes to a new colour | `styles.js` |
 | Chutney heat | The title fills with chutney as the slider moves | `chutney.js` |
 | Combos | Plates roll along the counter | `counter.js` |
-| Find us | Wipe the fogged window | `window.js` |
+| Find us | Fog on the shop photo lifts as you scroll to it | `window.js` |
 | Lift the lid, footer | Lid flies off a full tray; the wordmark rises | `finale.js` |
 
 Shared behaviour is in `src/scripts/lib/`: scrolling, steam, order state, and menu and drawer.

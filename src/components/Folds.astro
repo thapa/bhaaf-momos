@@ -25,7 +25,7 @@ const steps = [
           <defs><clipPath id="flap"><path d={PLEAT_FLAP} /></clipPath></defs>
           <g class="pleat-twist">
             {Array.from({ length: PLEATS }, (_, i) => (
-              <g transform={`rotate(${i * PLEAT_STEP})`}><g class="flap"><g clip-path="url(#flap)"><image href={dough} x="-120" y="-120" width="240" height="240" transform={`rotate(${-i * PLEAT_STEP})`} /></g><path d={PLEAT_LINE} fill="none" stroke="#5E4D36" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round" /></g></g>
+              <g transform={`rotate(${i * PLEAT_STEP})`}><g class="flap"><g clip-path="url(#flap)"><image href={dough} x="-120" y="-120" width="240" height="240" transform={`rotate(${-i * PLEAT_STEP})`} /></g><path d={PLEAT_LINE} fill="none" style="stroke:var(--crease)" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round" /></g></g>
             ))}
           </g>
         </svg>

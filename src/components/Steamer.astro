@@ -1,35 +1,17 @@
 ---
 import Slot from './Slot.astro';
-import Btn from './Btn.astro';
-import { CALLOUTS } from '../data/site';
 const parts = [['pot', 'steamer-pot'], ['empty', 'steamer-tier-empty'], ['full', 'steamer-tier-full'], ['lid', 'steamer-lid']];
-const co = (id: string) => CALLOUTS.find((c) => c.part === id)!;
 ---
-<section class="scene cook" id="steamer" style="--len:150vh;--len-m:110vh">
+<section class="scene cook" id="steamer" style="--len:120vh;--len-m:90vh">
   <div class="stage cook-stage">
     <h2 class="title cook-title"><span class="ct ct-1">Twelve minutes.</span> <span class="ct ct-2">No peeking.</span></h2>
     <div class="steamer cook-steamer">
       {parts.map(([id, slot]) => (
         <div class="part" data-part={id}>
-          <div class="part-in"><Slot name={slot} alt={id === 'full' ? 'A steamer taken apart: lid, a tier of momos, an empty tier and the pot' : ''} /></div>
-          <p class:list={['co', `co-${co(id).side}`]}><svg class="co-line" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><path d={co(id).side === 'right' ? 'M0 1H100' : 'M100 1H0'} /></svg><span class="co-text"><b>{co(id).name}.</b> {co(id).text}</span></p>
-          {id !== 'pot' && <div class="steam gap-steam" data-steam="gap"></div>}
+          <Slot name={slot} alt={id === 'full' ? 'A steamer taken apart: lid, a tier of momos, an empty tier and the pot' : ''} />
+          {(id === 'empty' || id === 'full') && <div class="steam gap-steam" data-steam="gap" aria-hidden="true"></div>}
         </div>
       ))}
-      <svg class="minutes motion-only" viewBox="0 0 600 400" aria-hidden="true">
-        {Array.from({ length: 12 }, (_, i) => {
-          const a = ((i + 0.5) / 12) * Math.PI * 2 - Math.PI / 2;
-          const at = (rx: number, ry: number) => [300 + Math.cos(a) * rx, 200 + Math.sin(a) * ry];
-          const [x1, y1] = at(316, 92), [x2, y2] = at(352, 106);
-          return <path d={`M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`} />;
-        })}
-      </svg>
-    </div>
-    <ul class="co-list">{CALLOUTS.map((c) => <li><b>{c.name}.</b> {c.text}</li>)}</ul>
-    <div class="cook-foot">
-      <p class="cook-min motion-only label" aria-hidden="true"><b data-min>0</b> of 12 minutes</p>
-      <Btn class="btn-line" data-peek>Peek</Btn>
-      <p class="told h3" data-told role="status"></p>
     </div>
   </div>
 </section>

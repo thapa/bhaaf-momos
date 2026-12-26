@@ -1,8 +1,6 @@
 import { gsap, Draggable, $, $$, reduced, responsive } from '../lib/util.js';
-import { steamTextures } from '../lib/steam.js';
 import { STYLES, rupees } from '../../data/site.ts';
 import { stylePrice, addStyle, addCombo } from '../lib/plate.js';
-import { dropLid } from '../lib/ui.js';
 import { announce } from '../lib/util.js';
 
 const N = STYLES.length;
@@ -101,7 +99,7 @@ export function initStyles() {
     el.alt = '';
     el.className = 'fly';
     document.body.append(el);
-    gsap.timeline({ onComplete: () => { el.remove(); dropLid(); } })
+    gsap.timeline({ onComplete: () => el.remove() })
       .fromTo(el, { x: a.left + a.width / 2 - 32 }, { x: b.left + 4, duration: 0.6, ease: 'none' }, 0)
       .fromTo(el, { y: a.top }, { y: Math.max(8, b.top), duration: 0.6, ease: 'back.in(1.6)' }, 0)
       .fromTo(el, { scale: 1.3, rotation: 0 }, { scale: 0.5, rotation: 220, duration: 0.6, ease: 'power1.in' }, 0);
@@ -122,7 +120,6 @@ export function initStyles() {
     announce(`${$('h3', b.closest('.combo')).textContent} added to your plate.`);
   }));
 
-  steamTextures();
   for (let i = 0; i < 6; i++) {
     const p = document.createElement('i');
     const low = i > 2;
@@ -167,8 +164,7 @@ export function initStyles() {
         .from('.thali-tilt', { yPercent: 24, opacity: 0, duration: 0.9, ease: 'reveal' })
         .fromTo(s, { rot: 200 }, { rot: 0, duration: 1.5, ease: 'reveal', onUpdate: place }, 0)
         .from(momos.map((m) => m.firstElementChild), { opacity: 0, scale: 0.7, duration: 0.7, ease: 'reveal', stagger: 0.07 }, 0.1)
-        .from('.style-names', { opacity: 0, yPercent: 30, duration: 0.9, ease: 'reveal' }, 0.2)
-        .from('.panel > *', { opacity: 0, y: 24, duration: 0.7, ease: 'reveal', stagger: 0.06 }, 0.25);
+        .from('.style-names', { opacity: 0, yPercent: 30, duration: 0.9, ease: 'reveal' }, 0.2);
     }
     return () => { removeEventListener('resize', onResize); drag.kill(); enter?.kill(); };
   });

@@ -28,19 +28,16 @@ const fonts = Promise.all([
 safely('plate', ui.initPlate);
 safely('menu', ui.initMenu);
 startScroll();
-safely('grain', ui.initGrain);
 
 const intro = safely('intro', () => initIntro(fonts));
 
 fonts.then(() => {
-  const steams = {};
   safely('steam', () => responsive(({ wide }) => {
     const all = $$('[data-steam]').map((el) => mountSteam(el, wide));
-    steams.all = all;
     return () => all.forEach((s) => s.destroy());
   }));
   safely('nav', ui.initNav);
-  safely('hero', () => initHero(intro, steams));
+  safely('hero', () => initHero(intro));
   safely('folds', initFolds);
   safely('steamer', initSteamer);
   safely('styles', initStyles);
@@ -50,8 +47,6 @@ fonts.then(() => {
   safely('finale', initFinale);
   safely('footer', initFooter);
   safely('titles', ui.initTitles);
-  safely('magnetic', ui.initMagnetic);
-  safely('cursor', ui.initCursor);
   safely('away', () => {
     const io = new IntersectionObserver((seen) => seen.forEach((e) => e.target.classList.toggle('away', !e.isIntersecting)), { rootMargin: '50% 0px' });
     $$('main section, footer').forEach((s) => io.observe(s));

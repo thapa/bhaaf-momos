@@ -9,22 +9,20 @@ const wave = 'M0 0' + Array.from({ length: 12 }, (_, i) => `q125 ${i % 2 ? 26 : 
 ---
 <section class="chutney" id="chutney">
   <h2 class="sr-only">Pick your chutney heat</h2>
-  <div class="heat-shake">
-    {sets.map(({ cls, lines }) => (
-      <svg class={`heat-title heat-${cls}`} data-heat-title viewBox={cls === 'wide' ? '4 38 1491 365' : '4 38 939 775'} aria-hidden="true">
-        <defs><clipPath id={`heat-clip-${cls}`}><text class="ht">{lines.map((l, i) => <tspan x="8" y={190 + i * 205}>{l}</tspan>)}</text></clipPath></defs>
-        <text class="ht ht-line">{lines.map((l, i) => <tspan x="8" y={190 + i * 205}>{l}</tspan>)}</text>
-        <g clip-path={`url(#heat-clip-${cls})`}><g data-level><path data-wave d={wave} /></g></g>
-      </svg>
-    ))}
-  </div>
+  {sets.map(({ cls, lines }) => (
+    <svg class={`heat-title heat-${cls}`} data-heat-title viewBox={cls === 'wide' ? '4 38 1491 365' : '4 38 939 775'} aria-hidden="true">
+      <defs><clipPath id={`heat-clip-${cls}`}><text class="ht">{lines.map((l, i) => <tspan x="8" y={190 + i * 205}>{l}</tspan>)}</text></clipPath></defs>
+      <text class="ht ht-line">{lines.map((l, i) => <tspan x="8" y={190 + i * 205}>{l}</tspan>)}</text>
+      <g clip-path={`url(#heat-clip-${cls})`}><g data-level><path data-wave d={wave} /></g></g>
+    </svg>
+  ))}
   <div class="heat-row">
     <div class="heat-control">
-      <p class="heat-now"><b class="h3" data-heat-name>{HEAT[0].name}</b><span data-heat-line>{HEAT[0].line}</span></p>
+      <p class="heat-now" data-heat-line>{HEAT[0].line}</p>
       <label class="sr-only" for="heat">Chutney heat</label>
       <input id="heat" type="range" min="0" max="3" step="1" value="0" aria-valuetext={`${HEAT[0].name}, ${HEAT[0].gloss}`} data-heat />
       <div class="heat-stops">{HEAT.map((h, i) => <button type="button" data-heat-step={i} tabindex="-1"><b>{h.name}</b><small>{h.gloss}</small></button>)}</div>
     </div>
-    <div class="heat-bowl"><i class="drip" aria-hidden="true"></i><i class="ripple" aria-hidden="true"></i><Slot name="chutney-bowl" alt="A steel bowl of red chilli chutney" /></div>
+    <div class="heat-bowl"><Slot name="chutney-bowl" alt="A steel bowl of red chilli chutney" /></div>
   </div>
 </section>

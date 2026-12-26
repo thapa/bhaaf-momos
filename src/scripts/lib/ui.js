@@ -1,7 +1,6 @@
-// Nav, menu, plate drawer, cursor, magnetic buttons, grain, heading reveals.
-import { gsap, ScrollTrigger, SplitText, $, $$, reduced, finePointer, clamp, announce, responsive } from './util.js';
+// Nav, menu, plate drawer, heading reveals.
+import { gsap, SplitText, $, $$, reduced, announce, responsive } from './util.js';
 import { lockScroll, onScroll, scrollToY } from './scroll.js';
-import { steamTextures } from './steam.js';
 import * as plate from './plate.js';
 import { SHOP, rupees } from '../../data/site.ts';
 
@@ -123,18 +122,8 @@ export function initPlate() {
       receipt.focus({ preventScroll: true });
       receipt.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
     }
-    dropLid();
   });
   copyButton($('[data-copy-order]'), plate.orderText, 'Copied');
-}
-
-// The small lid on the plate icon drops shut, with one puff.
-export function dropLid() {
-  if (reduced()) return;
-  gsap.timeline()
-    .fromTo('.pi-lid', { y: -16, rotation: -14 }, { y: 0, rotation: 0, duration: 0.26, ease: 'power3.in' })
-    .to('.pi-lid', { y: -2, duration: 0.09, yoyo: true, repeat: 1 })
-    .fromTo('.pi-puff', { opacity: 0.9, scale: 0.4, y: 0 }, { opacity: 0, scale: 1.8, y: -14, duration: 0.8, ease: 'power2.out' }, 0.26);
 }
 
 export function copyButton(btn, getText, done) {
@@ -151,63 +140,6 @@ export function copyButton(btn, getText, done) {
     clearTimeout(t);
     t = setTimeout(() => (shell.textContent = label), 2000);
   });
-}
-
-export function initMagnetic() {
-  responsive(({ motion }) => {
-    if (!motion || !finePointer()) return;
-    const off = [];
-    $$('[data-magnetic]').forEach((b) => {
-      const shell = $('.btn-shell', b);
-      const x = gsap.quickTo(shell, 'x', { duration: 0.45, ease: 'power3' });
-      const y = gsap.quickTo(shell, 'y', { duration: 0.45, ease: 'power3' });
-      const move = (e) => {
-        const r = b.getBoundingClientRect();
-        x(clamp(-8, 8, (e.clientX - r.left - r.width / 2) * 0.16));
-        y(clamp(-8, 8, (e.clientY - r.top - r.height / 2) * 0.3));
-      };
-      const home = () => { x(0); y(0); };
-      b.addEventListener('pointermove', move);
-      b.addEventListener('pointerleave', home);
-      b.addEventListener('blur', home);
-      off.push(() => { b.removeEventListener('pointermove', move); b.removeEventListener('pointerleave', home); b.removeEventListener('blur', home); gsap.set(shell, { x: 0, y: 0 }); });
-    });
-    return () => off.forEach((f) => f());
-  });
-}
-
-export function initCursor() {
-  if (!finePointer() || reduced()) return;
-  const el = $('.cursor');
-  const label = $('span', el);
-  const x = gsap.quickTo(el, 'x', { duration: 0.22, ease: 'power3' });
-  const y = gsap.quickTo(el, 'y', { duration: 0.22, ease: 'power3' });
-  addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    el.classList.add('live');
-    x(e.clientX);
-    y(e.clientY);
-    const over = e.target.closest?.('[data-cursor]');
-    const onControl = e.target.closest?.('button, a, input, select, label');
-    const big = Boolean(over && !onControl);
-    if (big) label.textContent = over.dataset.cursor;
-    el.classList.toggle('big', big);
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => el.classList.remove('live'));
-}
-
-export function initGrain() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const g = c.getContext('2d');
-  const d = g.createImageData(128, 128);
-  for (let i = 0; i < d.data.length; i += 4) {
-    d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255;
-    d.data[i + 3] = 255;
-  }
-  g.putImageData(d, 0, 0);
-  $('.grain').style.backgroundImage = `url(${c.toDataURL()})`;
-  $('.pi-puff').style.backgroundImage = `url(${steamTextures()[0]})`;
 }
 
 // Letters rise once, when their own heading arrives.

@@ -13,15 +13,15 @@ export const SHOP = {
   mapUrl: '',
 };
 
-// Used by the top bar, the phone menu and the footer.
-export const LINKS = [['Menu', '#styles'], ['Combos', '#counter'], ['Chutney', '#chutney'], ['Folds', '#folds'], ['Find us', '#find-us']];
+// Used by the top bar and the phone menu.
+export const LINKS = [['Menu', '#styles'], ['Combos', '#counter'], ['Find us', '#find-us']];
 
 export const STYLES = [
-  { id: 'steamed', name: 'Steamed', line: 'The original. Nothing to hide behind.', half: 60, full: 110, ground: '#C4161C', text: '#FFF7EC' },
-  { id: 'fried', name: 'Fried', line: 'Same momo, louder.', half: 70, full: 130, ground: '#F2B705', text: '#170E0D' },
-  { id: 'tandoori', name: 'Tandoori', line: 'Punjab got involved.', half: 90, full: 170, ground: '#E8551F', text: '#170E0D' },
-  { id: 'kurkure', name: 'Kurkure', line: 'Crunch you can hear across the gali.', half: 90, full: 160, ground: '#8CCB5E', text: '#170E0D' },
-  { id: 'afghani', name: 'Afghani', line: 'Cream, pepper, silence.', half: 100, full: 190, ground: '#F3E6CF', text: '#170E0D' },
+  { id: 'steamed', name: 'Steamed', line: 'The original. Nothing to hide behind.', half: 60, full: 110, ground: 'var(--red)', text: 'var(--dough)' },
+  { id: 'fried', name: 'Fried', line: 'Same momo, louder.', half: 70, full: 130, ground: 'var(--mustard)', text: 'var(--soot)' },
+  { id: 'tandoori', name: 'Tandoori', line: 'Punjab got involved.', half: 90, full: 170, ground: 'var(--tandoori)', text: 'var(--soot)' },
+  { id: 'kurkure', name: 'Kurkure', line: 'Crunch you can hear across the gali.', half: 90, full: 160, ground: 'var(--kurkure)', text: 'var(--soot)' },
+  { id: 'afghani', name: 'Afghani', line: 'Cream, pepper, silence.', half: 100, full: 190, ground: 'var(--malai)', text: 'var(--soot)' },
 ];
 
 export const FILLINGS = [
@@ -48,13 +48,6 @@ export const COMBOS = [
   { id: 'fog', name: 'Fog Breaker', contents: 'Thukpa and half steamed', price: 160, alt: 'A bowl of noodle soup with steamed momos' },
   { id: 'half', name: 'Half and Half', contents: 'Half tandoori, half Afghani', price: 180, alt: 'A plate split between tandoori and Afghani momos' },
   { id: 'gali', name: 'The Whole Gali', contents: 'One full plate of all five', price: 699, alt: 'A large plate holding all five momo styles' },
-];
-
-export const CALLOUTS = [
-  { part: 'lid', side: 'right', name: 'Lid', text: 'Down for twelve minutes.' },
-  { part: 'full', side: 'left', name: 'Momos', text: 'A finger apart, so they can swell.' },
-  { part: 'empty', side: 'right', name: 'Tier', text: 'Oiled, so nothing sticks.' },
-  { part: 'pot', side: 'left', name: 'Pot', text: 'A rolling boil before anything goes in.' },
 ];
 
 export const PICKUPS = ["As soon as it's ready", 'In 30 minutes', 'In an hour'];

@@ -26,7 +26,7 @@ export function initFinale() {
       .fromTo(q('.fin-tray'), { scale: 1 }, { scale: 1.3, duration: 62, ease: 'power1.out' }, 38)
       .to(q('.fw-1'), { x: () => -innerWidth * 0.7, duration: 24, ease: 'power2.in' }, 36)
       .to(q('.fw-2'), { x: () => innerWidth * 0.9, duration: 24, ease: 'power2.in' }, 36)
-      .to(q('.fin-steam'), { opacity: 0.35, duration: 14 }, 78)
+      .to(q('.fin-steam'), { opacity: 0, duration: 14 }, 78)
       .to(q('.fin-cta'), { opacity: 1, y: 0, scale: 1, duration: 12, ease: 'power3.out' }, 80)
       .set(q('.fin-cta'), { pointerEvents: 'auto' }, 84);
     tl.to({}, { duration: 0.01 }, 99.99);
@@ -39,12 +39,10 @@ export function initFinale() {
 }
 
 export function initFooter() {
-  const foot = $('.foot');
   responsive(({ motion }) => {
     if (!motion) return;
     const tl = gsap.timeline({ scrollTrigger: { trigger: '.foot-word', start: '40% bottom', once: true } })
       .from($$('.foot-word .hw > span'), { yPercent: 112, duration: 1, ease: 'reveal', stagger: 0.06 });
-    const row = gsap.from($$('.foot-row > *', foot), { opacity: 0, y: 24, duration: 0.7, ease: 'reveal', stagger: 0.08, scrollTrigger: { trigger: foot, start: 'top 80%', once: true } });
-    return () => { tl.kill(); row.kill(); };
+    return () => tl.kill();
   });
 }

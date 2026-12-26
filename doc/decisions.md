@@ -32,8 +32,27 @@ The user approved putting the menu higher, the button landing and the plain head
 | The hero's fade to black is gone, and its pinned scroll is 50vh, not 80vh | The fade left about half a screen of plain black. The folding scene now slides up over the red |
 | The thali is sized from the height left on screen | Heading, plate, tabs, price and button then fit together at most sizes |
 | On short phones the price and button stick to the bottom of the screen | Below about 844px tall, not everything fits |
-| "Twelve minutes. No peeking." stays | It is the one joke kept, because the Peek button answers it. "Lift the lid." is the tagline |
+| "Twelve minutes. No peeking." stays | It is the one joke kept, because it says how long steaming takes. "Lift the lid." is the tagline |
 | "From" prices in headings are worked out from the menu | They cannot fall out of step with `site.ts` |
+
+## Clearing the clutter, 2026-12-27
+
+The user asked for the busy elements to go. The rule: keep whatever shows the food, helps someone order, or moves the story on. Everything else went. The colours, fonts, photos and section order are unchanged.
+
+| Removed | Why |
+| --- | --- |
+| Film grain, the custom cursor and its labels, buttons that follow the mouse, and the fade-up on every block | Decoration on top of scenes that already move |
+| The second logo and "Find us" link in the hero, two of five nav links, the plate icon, and the footer links and steam | Repeats. The hero now has one button, and the nav has Menu, Combos and Find us |
+| Steamer labels and lines, minute ticks, counter, Peek button and "Told you." | Six things competed with the steamer. The scene is also shorter: 120vh, 90vh on phones |
+| In the picker: the style name shown twice, the Filling and Size labels, and steam over the thali | The big word and the choices already say it. Screen readers still get the labels |
+| In chutney: the repeated heat name, drip, ripple and shake | The title filling with chutney is the idea |
+| In combos: the grey strip under the plates | It did nothing |
+| In Find us: fog to wipe, a word in the fog, drips, "Clear the glass", six icons and two of four facts | Mouse users could not see the shop photo until they worked for it. The fog now lifts by itself |
+
+| Also decided | Why |
+| --- | --- |
+| Steam textures are three small image files, not drawn by the page | Drawing them froze the first visit in a newly opened browser for over four seconds |
+| Slop-test rules 23, 24, 55 and 56 are broken on purpose | See the slop test in [handoff.md](handoff.md) |
 
 ## Differences from the build prompt
 
@@ -41,6 +60,6 @@ The user approved putting the menu higher, the button landing and the plain head
 
 - Hero steamer is 44 units wide and the lid lifts 19vh (13vh on phones), so the name stays readable.
 - Fold count is 27 units, so two digits fit on screen.
-- The steamer closes first, then the twelve minutes count with the lid shut. The ticks ring the lid, not the knob.
+- The twelve-minute count, its ticks and the Peek button were built, then removed (above).
 - Counter plates are 31 units. The finale lid is 66% of the shorter screen side.
-- The fog canvas runs at half resolution, to keep wiping cheap.
+- The window you could wipe clear was built, then replaced by fog that lifts as you scroll (above).
