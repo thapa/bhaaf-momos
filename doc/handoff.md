@@ -10,7 +10,7 @@ Updated 2026-12-27. `main` holds the review changes, the picker's move to after 
 
 - The photo behind the hero and the new logo, both from pictures the user made, were merged into `main` from `hero-photo` and pushed on 2026-12-27.
 - The logo is in the header, the browser tab icon and the intro. Its shapes are in `src/lib/logo.ts`, traced from `raw-images/logo-symbol.png` and `raw-images/logo.png`. The big BHAAF in the hero and footer still uses the site font.
-- The premium pictures were merged into `main` from `premium-images` on 2026-12-27. They are not pushed, so GitHub still has the first set. Changed: `raw-images/`, `public/img/`, `scripts/images.mjs`, `Folds.astro`, `folds.js`, the Combos shadow in `global.css`, and image descriptions in four components and `site.ts`.
+- The premium pictures were merged into `main` from `premium-images` and pushed on 2026-12-27. Changed: `raw-images/`, `public/img/`, `scripts/images.mjs`, `Folds.astro`, `folds.js`, the Combos shadow in `global.css`, and image descriptions in four components and `site.ts`.
 - The drawn placeholders in `src/lib/art.ts` still show the old metal steamer and plates. They appear only if a photo fails to load.
 
 ## Run it

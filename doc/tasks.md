@@ -23,7 +23,7 @@
 | Make the premium pictures | User | Done | |
 | Put the premium pictures on the site (branch `premium-images`) | Claude | Done and tested | |
 | Commit and merge `premium-images` into `main` | Claude | Done, at the user's request | |
-| Push `main` with the premium pictures | Pending | Not started | The user's go-ahead |
+| Push `main` with the premium pictures | Claude | Done, at the user's request | |
 | Remaining review findings, listed in `handoff.md` | Pending | Not started | The user's choice |
 | Try it on a real phone, and in Safari and Firefox | Pending | Not started | |
 | Confirm the Punjabi spelling | Pending | Not started | A Punjabi reader |
