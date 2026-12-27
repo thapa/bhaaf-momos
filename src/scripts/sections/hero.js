@@ -4,8 +4,8 @@ import { gsap, $, $$, finePointer, responsive, vh } from '../lib/util.js';
 // motion, deep links and back/forward, which never get the "intro" class.
 export function initIntro(fonts) {
   const root = document.documentElement;
-  clearTimeout(window.__introGuard);
   if (!root.classList.contains('intro')) return Promise.resolve('skipped');
+  clearTimeout(window.__introGuard);
   const stage = $('[data-intro]');
   const t0 = performance.now();
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));

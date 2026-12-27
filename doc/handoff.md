@@ -11,6 +11,7 @@ Updated 2026-12-27. `main` holds the review changes, the picker's move to after 
 - The photo behind the hero and the new logo, both from pictures the user made, were merged into `main` from `hero-photo` and pushed on 2026-12-27.
 - The logo is in the header, the browser tab icon and the intro. Its shapes are in `src/lib/logo.ts`, traced from `raw-images/logo-symbol.png` and `raw-images/logo.png`. The big BHAAF in the hero and footer still uses the site font.
 - The premium pictures were merged into `main` from `premium-images` and pushed on 2026-12-27. Changed: `raw-images/`, `public/img/`, `scripts/images.mjs`, `Folds.astro`, `folds.js`, the Combos shadow in `global.css`, and image descriptions in four components and `site.ts`.
+- Parts that showed for a moment and then animated in are fixed, on `main` and pushed on 2026-12-27. Changed: `main.js`, `hero.js`, `global.css`, `Base.astro`. The reasons are in [decisions.md](decisions.md).
 - The drawn placeholders in `src/lib/art.ts` still show the old metal steamer and plates. They appear only if a photo fails to load.
 
 ## Run it
@@ -25,6 +26,7 @@ On the production build of the current version, in desktop Chrome:
 | --- | --- |
 | Interaction script, 47 checks | All passed. Checks for removed features were taken out or replaced |
 | Premium pictures | All 47 interaction checks passed. 10 sizes from 320 to 1920 are clean, two of them in reduced motion. 182 pieces of text pass for contrast. The Tab key works in every direction, fast and in reduced motion. The steamer closes without gaps. Looked at every section at 1440, 1024 and 390, and in reduced motion at 1440. No errors |
+| Parts flashing before their animation | Fixed on the live page and the production build, 1440x900 and 390x844: fast load, slow scroll, reload, link such as `#styles`, back button. Opened at a link, the page still shows after 4s if the script or fonts fail. The 47 interaction checks, 10 sizes, Tab key and reduced motion passed again |
 | First hero photos and logo | All 47 interaction checks passed. 8 widths and two in reduced motion are clean. The Tab key works forwards, backwards, fast and in reduced motion. If the photo fails to load, the hero falls back to red |
 | Wiping the "Find us" window | Tested with mouse, keyboard, a tap, a resize, a late font and reduced motion. 61 frames per second at 1440x900 |
 | "Start your plate" at 8 sizes, 360x640 to 1920x1080 | Heading, plate, tabs, price and "Add to plate" all on screen |
@@ -79,7 +81,7 @@ The slowed phone is a simulation, not a real one.
 
 ## Repeat the checks
 
-Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=http://127.0.0.1:4354/`, then run from `.qa/`: `behave.mjs intro,styles,phone`, `behave.mjs scrubs,heat`, `tabs.mjs`, `gates-size.mjs`, `gates-tone.mjs`, `nojs2.mjs`, `walk.mjs <desk|tab|ipad|phone|sephone|rm|rmphone>`, and `perf.mjs` on its own.
+Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=http://127.0.0.1:4354/`, then run from `.qa/`: `flash.fast.mjs`, `flash.safe.mjs`, `behave.mjs intro,styles,phone`, `behave.mjs scrubs,heat`, `tabs.mjs`, `gates-size.mjs`, `gates-tone.mjs`, `nojs2.mjs`, `walk.mjs <desk|tab|ipad|phone|sephone|rm|rmphone>`, and `perf.mjs` on its own.
 
 `.qa/` is ignored by git. It borrows Playwright from `clients/vesper/node_modules` and uses the installed Chrome.
 

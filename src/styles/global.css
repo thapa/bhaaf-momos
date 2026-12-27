@@ -35,6 +35,8 @@ a{color:inherit}
 .skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--dough);color:var(--soot);padding:12px 20px;border-radius:99px;font-weight:700}
 .skip:focus{top:16px}
 html:not(.motion) .motion-only{display:none!important}
+/* Opened at a link: nothing shows until the scenes are set. See Base.astro. */
+html.wait body{visibility:hidden}
 html.motion .static-only{display:none!important}
 .slot{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 

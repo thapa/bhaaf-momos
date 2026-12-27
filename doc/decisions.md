@@ -84,6 +84,13 @@ The user asked for higher quality pictures, with a bamboo steamer like their exa
 | The light-smoothing step for the thali is gone from `scripts/images.mjs` | It was made for shiny steel, and would blur the glaze |
 | The Combos background stays cool grey | All five plate colours stand out on it, the cream one too |
 
+## Parts that flashed before animating, 2026-12-27
+
+| Decision | Why |
+| --- | --- |
+| `main.js` runs one GSAP frame before any scene is set up | On a fast load the scenes were set up before GSAP's first frame. Hidden start states then waited in a queue, and a scene that re-measures itself (Steamer, last scene) undid that queue. The parts stood visible, vanished and animated in |
+| Opened at a link, the page stays hidden until the scenes are set, 4s at most | There is no intro cover on those visits, so parts showed for about 0.15s and then vanished |
+
 ## Differences from the build prompt
 
 - Most headings and the length of three scenes changed after the review (above).

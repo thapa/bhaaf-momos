@@ -24,10 +24,11 @@ const { title, description } = Astro.props;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         h.classList.add('motion');
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-        if (location.hash || (nav && nav.type === 'back_forward')) return;
-        h.classList.add('intro');
+        // Opened at a link or with the back button: no intro, but nothing shows until it is in place.
+        var cover = location.hash || (nav && nav.type === 'back_forward') ? 'wait' : 'intro';
+        h.classList.add(cover);
         // If the main script never takes over, the page must not stay covered.
-        window.__introGuard = setTimeout(function () { h.classList.remove('intro'); }, 4000);
+        window.__introGuard = setTimeout(function () { h.classList.remove(cover); }, 4000);
       })();
     </script>
   </head>

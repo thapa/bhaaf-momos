@@ -32,6 +32,9 @@ startScroll();
 const intro = safely('intro', () => initIntro(fonts));
 
 fonts.then(() => {
+  // GSAP queues start states until its first frame, and a scene that re-measures itself
+  // undoes that queue: parts stood visible, vanished, then animated in. So: a frame first.
+  gsap.ticker.tick();
   safely('steam', () => responsive(({ wide }) => {
     const all = $$('[data-steam]').map((el) => mountSteam(el, wide));
     return () => all.forEach((s) => s.destroy());
@@ -54,6 +57,7 @@ fonts.then(() => {
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
   if (location.hash.length > 1 && $(location.hash)) $(location.hash).scrollIntoView();
+  root.classList.remove('wait');
   root.dataset.ready = 'true';
 });
 
