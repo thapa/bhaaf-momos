@@ -5,12 +5,13 @@ Updated 2026-12-27. `main` holds the review changes, the picker's move to after 
 ## State
 
 - All sections, motion and interactions are built.
-- All 22 image slots show photos. See [slots.md](slots.md) to replace one.
+- All 24 pictures are the premium set the user made on 2026-12-27. See [slots.md](slots.md) to replace one.
 - This folder is a git repository. `main` is on GitHub, pushed on 2026-12-27. The version before the review is commit `f688786`. The site is not published.
 
 - The photo behind the hero and the new logo, both from pictures the user made, were merged into `main` from `hero-photo` and pushed on 2026-12-27.
 - The logo is in the header, the browser tab icon and the intro. Its shapes are in `src/lib/logo.ts`, traced from `raw-images/logo-symbol.png` and `raw-images/logo.png`. The big BHAAF in the hero and footer still uses the site font.
-- `doc/preview.jpg` still shows the old hero and logo.
+- The premium pictures were merged into `main` from `premium-images` on 2026-12-27. They are not pushed, so GitHub still has the first set. Changed: `raw-images/`, `public/img/`, `scripts/images.mjs`, `Folds.astro`, `folds.js`, the Combos shadow in `global.css`, and image descriptions in four components and `site.ts`.
+- The drawn placeholders in `src/lib/art.ts` still show the old metal steamer and plates. They appear only if a photo fails to load.
 
 ## Run it
 
@@ -23,7 +24,8 @@ On the production build of the current version, in desktop Chrome:
 | Check | Result |
 | --- | --- |
 | Interaction script, 47 checks | All passed. Checks for removed features were taken out or replaced |
-| Final hero photos and logo | All 47 interaction checks passed. 8 widths and two in reduced motion are clean. The Tab key works forwards, backwards, fast and in reduced motion. If the photo fails to load, the hero falls back to red |
+| Premium pictures | All 47 interaction checks passed. 10 sizes from 320 to 1920 are clean, two of them in reduced motion. 182 pieces of text pass for contrast. The Tab key works in every direction, fast and in reduced motion. The steamer closes without gaps. Looked at every section at 1440, 1024 and 390, and in reduced motion at 1440. No errors |
+| First hero photos and logo | All 47 interaction checks passed. 8 widths and two in reduced motion are clean. The Tab key works forwards, backwards, fast and in reduced motion. If the photo fails to load, the hero falls back to red |
 | Wiping the "Find us" window | Tested with mouse, keyboard, a tap, a resize, a late font and reduced motion. 61 frames per second at 1440x900 |
 | "Start your plate" at 8 sizes, 360x640 to 1920x1080 | Heading, plate, tabs, price and "Add to plate" all on screen |
 | 8 widths from 320 to 1920, and two in reduced motion | No sideways scroll, no button or link on two lines, no cut-off text, no phone control under 44px |
@@ -37,9 +39,9 @@ On the production build of the current version, in desktop Chrome:
 | Every section at 1440x900 and 390x844 | Looked at. Clear, no console errors |
 | First visit in a newly opened browser | The page no longer freezes. Longest block about 0.2 to 0.3s, was 4.6 to 7.1s |
 | JavaScript off, at 1440x900 | Looked at. Text and photos all show. Ordering needs JavaScript |
-| Page weight | First view 1.2 MB. Whole page 2.7 MB on a phone and 3.2 MB on desktop |
+| Page weight | First view 1.5 MB on a phone and 1.3 MB on desktop. Whole page 3.4 MB and 3.6 MB |
 
-Not repeated since the clutter was removed: photo fit, and a photo that fails to load. Both passed before.
+Not repeated with the premium pictures: a photo that fails to load, a first visit in a newly opened browser, and the slop test. All passed before.
 
 ### AI slop test
 
@@ -58,21 +60,21 @@ Claude's own scores out of 5, before and after: idea 4 and 4, hierarchy 3 and 4,
 
 ### Frame rate
 
-Measured on 2026-12-26, before `menu-first` and before the clutter was removed. Not measured since.
+Measured on 2026-12-27 with the premium pictures.
 
 | Scene | Desktop | Phone size, processor slowed 4x |
 | --- | --- | --- |
-| Folds | 58 fps | 37 fps, was 27 |
-| Steamer | 60 fps | Not timed separately after the last fix |
+| Folds | 60 fps | 60 fps |
+| Steamer | 60 fps | Not measured |
 | Styles | 60 fps | Not measured |
-| Finale | 59 fps | 42 fps, was 20 |
+| Finale | 60 fps | 60 fps |
 
-At half processor speed, folds and steamer ran at about 60 fps. These are simulations, not a real phone.
+The slowed phone is a simulation, not a real one.
 
 ## Changed when the photos went in
 
 - `Slot.astro` loads the photo directly, with a smaller copy for phones. `lib/slots.js` is gone.
-- The pleats, the momos' places on the thali and the thali's light were adjusted to suit the photos.
+- The pleats, and the momos' places on the thali, were adjusted to suit the photos.
 - `main.js` marks far-off scenes `away`, and `global.css` drops their layers.
 
 ## Repeat the checks
@@ -96,7 +98,7 @@ Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=htt
 - Some tablet and phone sections are shorter than the screen, so the next one shows underneath.
 - After very fast tabbing, a combo's button takes about 0.3s to fade in.
 - Shared links have no preview picture.
-- The `combo-solo` plate has hard wedges of light, and `finale-tray` is stretched 1.6 times at 820px.
+- `finale-tray` is stretched 1.6 times at 820px.
 
 ## Could be sharper
 

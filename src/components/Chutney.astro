@@ -23,6 +23,6 @@ const wave = 'M0 0' + Array.from({ length: 12 }, (_, i) => `q125 ${i % 2 ? 26 : 
       <input id="heat" type="range" min="0" max="3" step="1" value="0" aria-valuetext={`${HEAT[0].name}, ${HEAT[0].gloss}`} data-heat />
       <div class="heat-stops">{HEAT.map((h, i) => <button type="button" data-heat-step={i} tabindex="-1"><b>{h.name}</b><small>{h.gloss}</small></button>)}</div>
     </div>
-    <div class="heat-bowl"><Slot name="chutney-bowl" alt="A steel bowl of red chilli chutney" /></div>
+    <div class="heat-bowl"><Slot name="chutney-bowl" alt="A black stoneware bowl of red chilli chutney" /></div>
   </div>
 </section>

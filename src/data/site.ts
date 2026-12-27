@@ -43,7 +43,7 @@ export const HEAT = [
 ];
 
 export const COMBOS = [
-  { id: 'solo', name: 'Solo', contents: 'Half steamed and a chai', price: 75, alt: 'A small plate of five steamed momos with a glass of chai' },
+  { id: 'solo', name: 'Solo', contents: 'Half steamed and a chai', price: 75, alt: 'A red plate of five steamed momos with a cup of chai' },
   { id: 'toothpicks', name: 'Two Toothpicks', contents: 'Full steamed and two chutneys', price: 120, alt: 'A full plate of steamed momos with two chutneys and two toothpicks' },
   { id: 'fog', name: 'Fog Breaker', contents: 'Thukpa and half steamed', price: 160, alt: 'A bowl of noodle soup with steamed momos' },
   { id: 'half', name: 'Half and Half', contents: 'Half tandoori, half Afghani', price: 180, alt: 'A plate split between tandoori and Afghani momos' },

@@ -8,7 +8,7 @@ import { STYLES, FILLINGS, SIZES, rupees, cheapest } from '../data/site';
   <h2 class="title" data-split>Five momo styles, from {cheapest(STYLES.map((s) => s.half))}</h2>
   <div class="chooser">
     <div class="thali-col">
-      <div class="thali" data-thali tabindex="0" role="group" aria-label="Thali with five momo styles. Use the left and right arrow keys to spin it.">
+      <div class="thali" data-thali tabindex="0" role="group" aria-label="Plate with five momo styles. Use the left and right arrow keys to spin it.">
         <div class="style-names" aria-hidden="true">{STYLES.map((s, i) => <span class:list={['sn', { on: i === 0 }]} style={`--n:${s.name.length}`}>{s.name}</span>)}</div>
         <div class="thali-tilt"><div class="thali-spin"><Slot name="thali" /></div></div>
         {STYLES.map((s, i) => <div class="momo" data-i={i}><Slot name={`style-${s.id}`} alt={`${s.name} momos`} /></div>)}

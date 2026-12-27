@@ -19,6 +19,11 @@
 | Photo behind the hero and the new logo | Claude | Done and tested | |
 | Make `hero-wall`, `hero-wall-phone` and the logo from prompts 23 to 26 | User | Done | |
 | Merge `hero-photo` into `main` and push | Claude | Done, at the user's request | |
+| Write premium prompts and layout drawings for all 24 pictures | Claude | Done | |
+| Make the premium pictures | User | Done | |
+| Put the premium pictures on the site (branch `premium-images`) | Claude | Done and tested | |
+| Commit and merge `premium-images` into `main` | Claude | Done, at the user's request | |
+| Push `main` with the premium pictures | Pending | Not started | The user's go-ahead |
 | Remaining review findings, listed in `handoff.md` | Pending | Not started | The user's choice |
 | Try it on a real phone, and in Safari and Firefox | Pending | Not started | |
 | Confirm the Punjabi spelling | Pending | Not started | A Punjabi reader |

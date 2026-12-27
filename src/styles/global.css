@@ -8,7 +8,7 @@
 
 :root{
   --soot:#170E0D; --dough:#FFF7EC; --steam:#B9ABA3; --steel:#C9CDD0; --red:#C4161C; --mustard:#F2B705; --malai:#F3E6CF;
-  --tandoori:#E8551F; --kurkure:#8CCB5E; --field:#FFFCF7; --fog:#CBBEB0; --crease:#5E4D36; --veg:#1E7B34; --nonveg:#7A2E12;
+  --tandoori:#E8551F; --kurkure:#8CCB5E; --field:#FFFCF7; --fog:#CBBEB0; --veg:#1E7B34; --nonveg:#7A2E12;
   --line-light:color-mix(in srgb,var(--soot) 16%,transparent);
   --display:'Baloo Paaji 2','Arial Black',system-ui,sans-serif; --body:'Mukta Mahee',system-ui,sans-serif;
   --ease:cubic-bezier(.2,.85,.25,1); --ease-move:cubic-bezier(.7,0,.2,1);
@@ -242,8 +242,9 @@ input[type=range]:active::-webkit-slider-thumb{scale:.92}
 .rail:focus-visible{outline:none}
 .counter-stage:has(.rail:focus-visible)::before{content:'';position:absolute;inset:calc(var(--nav-h) + 4px) 12px 12px;border:3px solid var(--soot);border-radius:18px;pointer-events:none;z-index:3}
 .combo{flex:none;width:var(--p);display:grid;gap:20px;align-content:start}
-.combo-plate{will-change:transform}
-.combo-roll{border-radius:50%;box-shadow:0 18px 26px -14px color-mix(in srgb,var(--soot) 55%,transparent)}
+.combo-plate{position:relative;will-change:transform}
+/* Under the plate, not on it: the shadow stays put while the plate rolls, and starts just inside its edge */
+.combo-plate::before{content:'';position:absolute;inset:2.5%;z-index:-1;border-radius:50%;box-shadow:0 18px 26px -10px color-mix(in srgb,var(--soot) 55%,transparent)}
 .combo-info{display:grid;gap:4px;justify-items:center;text-align:center}
 .combo-buy{display:flex;align-items:center;gap:16px;margin-top:8px}
 html.motion .combo-info{transition:opacity .35s,transform .5s var(--ease)}

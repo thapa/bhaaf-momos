@@ -71,6 +71,19 @@ The user made the real pictures and asked for them to be added. Merged into `mai
 | The intro lands the momo, opens the pleats and draws the steam | It replaces the 18-line burst, which is gone |
 | The logo prompt asks for a side-on momo with a curl of steam | The header and the browser tab use two different symbols, and the 18-line burst reads as a sun. The new one shows a momo and the meaning of the name |
 
+## Premium pictures, 2026-12-27
+
+The user asked for higher quality pictures, with a bamboo steamer like their example, and made all 24 from the new prompts.
+
+| Choice | Why |
+| --- | --- |
+| Bamboo baskets on a hammered copper pot | The user's example, set in a high-end kitchen. It is one steamer in the hero, the steaming scene, the finale and the shop |
+| One stoneware set, with 18 pleats around every rim | Unique plates that still belong together. The rim repeats the shape of the momo |
+| The drawn crease lines on the folding momo are gone | The new photo has real creases, and grey lines over them looked false |
+| Combo shadows sit under the plates and no longer turn with them | They left a pale sliver beside the dark rims |
+| The light-smoothing step for the thali is gone from `scripts/images.mjs` | It was made for shiny steel, and would blur the glaze |
+| The Combos background stays cool grey | All five plate colours stand out on it, the cream one too |
+
 ## Differences from the build prompt
 
 - Most headings and the length of three scenes changed after the review (above).

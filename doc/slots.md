@@ -1,8 +1,8 @@
 # Image slots
 
-The site has 22 image slots. All of them now show photos, supplied by the user on 2026-12-26. The originals are in `raw-images/`.
+The site has 22 image slots and two hero backgrounds. All 24 show the premium photos the user supplied on 2026-12-27. The originals are in `raw-images/`.
 
-Ready-to-paste prompts for all 22 are in [image-prompts.md](image-prompts.md). The drawings to attach are in [image-refs/](image-refs/).
+Ready-to-paste prompts are in [image-prompts-premium.md](image-prompts-premium.md). The drawings to attach are in [image-refs/premium/](image-refs/premium/).
 
 ## Putting an image in
 
@@ -33,7 +33,7 @@ The command writes the WebP files to `public/img/`, plus an 800 pixel copy of th
 2. The five styles and the thali.
 3. `finale-tray`, `finale-lid`, `shop-window`.
 4. The five combos and the chutney bowl.
-5. The three dough images. Read the warning about them first.
+5. The three dough images.
 
 ## Steamer: one set, one camera
 
@@ -41,10 +41,10 @@ Shoot or generate these four together: same steamer, same lens, same height, abo
 
 | Slot | Shot | Must line up |
 | --- | --- | --- |
-| `steamer-lid` | Domed aluminium lid with a black knob | Rim runs from 7% to 93% across; its widest line sits 62.5% down; its front edge reaches 80% down; knob starts about 17% down |
+| `steamer-lid` | Woven bamboo lid with a small cane loop | Rim runs from 7% to 93% across; its widest line sits 62.5% down; its front edge reaches 80% down |
 | `steamer-tier-full` | One tier packed with white pleated momos | Body from 8% to 92% across; top rim centred 42% down; front of the base 76% down. Momos rise above the rim |
-| `steamer-tier-empty` | The same tier, empty, holes visible | Same as the full tier |
-| `steamer-pot` | The base pot, water at a rolling boil | Body from 8% to 92% across; top rim centred 35% down; front of the base about 82% down |
+| `steamer-tier-empty` | The same tier, empty, bamboo slats visible | Same as the full tier |
+| `steamer-pot` | Hammered copper pot with brass handles, water at a rolling boil | Body from 8% to 92% across; top rim centred 35% down; front of the base about 82% down |
 
 Side handles may stick out past the body, as in the placeholders.
 
@@ -58,13 +58,13 @@ Export 1200 x 1200, cut-out, centred.
 | `fold-filling` | A mound of filling only, no dough | 37% of the width |
 | `fold-sealed` | A finished momo with 18 pleats swirling clockwise | 83% of the width |
 
-**Warning:** the 18 pleats that fold in one by one are drawn in code, over `fold-disc`. A photographic disc under drawn pleats may look mismatched. Try these three last. Keep all three drawn if the mix looks wrong, because the scene works as it is.
+The 18 pleats that fold in one by one are slices of `fold-sealed`, laid over `fold-disc`. So the pleats in the photo must follow the drawing, and the two doughs must match in colour.
 
 ## Styles
 
 | Slot | Shot | Export |
 | --- | --- | --- |
-| `thali` | Empty round steel thali, straight down | 1600 x 1600, cut-out, plate fills 97% of the frame. The page tilts it, so do not photograph it at an angle |
+| `thali` | Empty black stoneware plate with 18 pleats around the rim, straight down | 1600 x 1600, cut-out, plate fills 97% of the frame. The page tilts it, so do not photograph it at an angle |
 | `style-steamed` | Three plain white momos | 1600 x 1200, cut-out |
 | `style-fried` | Three golden fried momos | 1600 x 1200, cut-out |
 | `style-tandoori` | Three orange-red momos with char marks | 1600 x 1200, cut-out |
@@ -79,12 +79,12 @@ Export 1600 x 1600, cut-out, with the plate or bowl filling 97% of the frame.
 
 | Slot | Shot |
 | --- | --- |
-| `chutney-bowl` | Steel bowl of red chutney with seeds |
-| `combo-solo` | Steel plate, 5 steamed momos, a glass of chai |
-| `combo-toothpicks` | Plate with a yellow rim, 10 steamed momos, two chutneys, two toothpicks |
-| `combo-fog` | Dark bowl of thukpa with 5 steamed momos |
-| `combo-half` | Plate with a red rim, 5 tandoori momos on one side, 5 Afghani on the other |
-| `combo-gali` | Large steel plate with all five styles in groups, chutney in the middle |
+| `chutney-bowl` | Black stoneware bowl of red chutney with seeds |
+| `combo-solo` | Red plate, 5 steamed momos, a small cup of chai |
+| `combo-toothpicks` | Mustard plate, 10 steamed momos, two chutneys, two toothpicks |
+| `combo-fog` | Blue-grey bowl of thukpa with 5 steamed momos |
+| `combo-half` | Half cream, half black plate, 5 tandoori momos on the cream side, 5 Afghani on the black |
+| `combo-gali` | Large black plate with all five styles in groups, chutney in the middle |
 
 The combo plates roll as they slide, so avoid strong directional light and anything standing up from the plate.
 
@@ -92,9 +92,9 @@ The combo plates roll as they slide, so avoid strong directional light and anyth
 
 | Slot | Shot | Export |
 | --- | --- | --- |
-| `shop-window` | Night view into a small, warm-lit momo shop. Steamer on the counter, one cook in a red cap | 2400 x 1350. Keep the steamer and cook between 19% and 60% across, because phones crop the rest. Keep the top third simple, left of the shelf: the fogged shop name sits there |
+| `shop-window` | Night view into a small, warm-lit momo kitchen. Bamboo steamer on the counter, one cook in a black cap | 2400 x 1350. Keep the steamer and cook between 19% and 60% across, because phones crop the rest. Keep the top third simple, left of the shelf: the fogged shop name sits there |
 | `finale-tray` | A tray packed edge to edge with steamed momos, straight down | 2400 x 1350, no empty corner |
-| `finale-lid` | The steamer lid from directly above, black knob in the middle | 1600 x 1600, **cut-out**, lid nearly fills the frame |
+| `finale-lid` | The woven lid from directly above, cane loop in the middle | 1600 x 1600, **cut-out**, lid nearly fills the frame |
 
 ## After the images are in
 

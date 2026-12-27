@@ -46,6 +46,8 @@ export function initFolds() {
       tl.to(flaps[i], { scaleY: 1, duration: EACH, ease: 'power2.inOut' }, at)
         .to(q('.dough-in'), { scale: 1 - (0.34 * (i + 1)) / PLEATS, duration: EACH * 0.8, ease: 'power2.out' }, at + EACH * 0.2);
     }
+    // The round tucks in under the last pleats, so no pale edge shows below them.
+    tl.to(q('.d-disc'), { scale: 0.97, duration: 8 }, 72);
     // The whole photo turns with its slices, so the swap at 84 cannot be seen.
     tl.to(q('.pleat-twist'), { rotation: 40, svgOrigin: '0 0', duration: 8, ease: 'power2.inOut' }, 80)
       .to(q('.d-sealed'), { rotation: 40, duration: 8, ease: 'power2.inOut' }, 80)

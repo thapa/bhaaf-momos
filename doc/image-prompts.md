@@ -1,5 +1,7 @@
 # Image prompts
 
+> The user asked for a more premium set on 2026-12-27. Those pictures are on the site now, so use [image-prompts-premium.md](image-prompts-premium.md) for any new one. This file describes the first set. Its logo prompts are still current.
+
 26 prompts for the Bhaaf site, written for **Nano Banana 3** and **ChatGPT (GPT Image 2.6)**. The same prompt works in both. Images 1 to 22 were made by the user on 2026-12-26 and are on the site. The [hero background](#group-6-the-hero-background) and the [logo](#group-7-the-logo) followed on 2026-12-27.
 
 ## How to use this
