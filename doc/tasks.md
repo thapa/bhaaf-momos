@@ -25,6 +25,7 @@
 | Commit and merge `premium-images` into `main` | Claude | Done, at the user's request | |
 | Push `main` with the premium pictures | Claude | Done, at the user's request | |
 | Fix parts that flash before they animate | Claude | Done, tested and pushed, at the user's request | |
+| README for people who download the project, and make the repository public | Claude | Done, at the user's request | |
 | Remaining review findings, listed in `handoff.md` | Pending | Not started | The user's choice |
 | Try it on a real phone, and in Safari and Firefox | Pending | Not started | |
 | Confirm the Punjabi spelling | Pending | Not started | A Punjabi reader |

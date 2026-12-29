@@ -6,7 +6,7 @@ Updated 2026-12-27. `main` holds the review changes, the picker's move to after 
 
 - All sections, motion and interactions are built.
 - All 24 pictures are the premium set the user made on 2026-12-27. See [slots.md](slots.md) to replace one.
-- This folder is a git repository. `main` is on GitHub, pushed on 2026-12-27. The version before the review is commit `f688786`. The site is not published.
+- This folder is a git repository. `main` is on GitHub, pushed on 2026-12-27. The version before the review is commit `f688786`. The repository was made public on 2026-12-30, at the user's request. The site itself is not published.
 
 - The photo behind the hero and the new logo, both from pictures the user made, were merged into `main` from `hero-photo` and pushed on 2026-12-27.
 - The logo is in the header, the browser tab icon and the intro. Its shapes are in `src/lib/logo.ts`, traced from `raw-images/logo-symbol.png` and `raw-images/logo.png`. The big BHAAF in the hero and footer still uses the site font.
@@ -16,7 +16,7 @@ Updated 2026-12-27. `main` holds the review changes, the picker's move to after 
 
 ## Run it
 
-From `clients/bhaaf-momos`: `npm install`, then `npm run dev` (http://localhost:4353) or `npm run build`. `npm run images` converts the photos.
+The steps are in the [README](../README.md). Checked on 2026-12-30 in a new copy from GitHub: install, dev, build, one photo conversion, a busy port, the 47 interaction checks, and changing a price, a colour, the hours, the map link and the WhatsApp number. Not checked: the ZIP download, and a computer other than this one.
 
 ## Checks completed
 
@@ -83,7 +83,7 @@ The slowed phone is a simulation, not a real one.
 
 Build, serve with `npx astro preview --host 127.0.0.1 --port 4354`, set `URL=http://127.0.0.1:4354/`, then run from `.qa/`: `flash.fast.mjs`, `flash.safe.mjs`, `behave.mjs intro,styles,phone`, `behave.mjs scrubs,heat`, `tabs.mjs`, `gates-size.mjs`, `gates-tone.mjs`, `nojs2.mjs`, `walk.mjs <desk|tab|ipad|phone|sephone|rm|rmphone>`, and `perf.mjs` on its own.
 
-`.qa/` is ignored by git. It borrows Playwright from `clients/vesper/node_modules` and uses the installed Chrome.
+`.qa/` is ignored by git. It borrows Playwright from another project on the same computer and uses the installed Chrome.
 
 ## Never checked
 
