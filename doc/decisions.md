@@ -90,6 +90,7 @@ The user asked for higher quality pictures, with a bamboo steamer like their exa
 | --- | --- |
 | `main.js` runs one GSAP frame before any scene is set up | On a fast load the scenes were set up before GSAP's first frame. Hidden start states then waited in a queue, and a scene that re-measures itself (Steamer, last scene) undid that queue. The parts stood visible, vanished and animated in |
 | Opened at a link, the page stays hidden until the scenes are set, 4s at most | There is no intro cover on those visits, so parts showed for about 0.15s and then vanished |
+| The code is under the MIT licence, added on 2026-12-30 | **User's choice.** People can reuse the code from the public repository |
 
 ## Differences from the build prompt
 

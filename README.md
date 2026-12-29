@@ -103,6 +103,6 @@ Tested in Chrome on desktop, at sizes from 320 to 1920 pixels wide. It has not b
 
 ## Licence
 
-This project does not have a licence yet. The packages it uses keep their own: GSAP has a [no-charge licence](https://gsap.com/standard-license), and the fonts, Baloo Paaji 2 and Mukta Mahee, are under the SIL Open Font License.
+The code is under the [MIT licence](LICENSE). You can use, change and share it, including for paid work, as long as you keep the copyright notice. The packages it uses keep their own licences: GSAP has a [no-charge licence](https://gsap.com/standard-license), and the fonts, Baloo Paaji 2 and Mukta Mahee, are under the SIL Open Font License.
 
 The notes from designing and building the site are in [doc/](doc/README.md).
